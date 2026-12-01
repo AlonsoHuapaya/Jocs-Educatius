@@ -59,18 +59,18 @@ class Tauler {
                 this.#clic(e.target);
             }
         });
-        MotorJoc.ferCasella(this.#safata, (fitxa) => this.tornarASafata(fitxa));
+        ferCasella(this.#safata, (fitxa) => this.tornarASafata(fitxa));
     }
 
     afegirFitxa(fitxa) {
         fitxa.tabIndex = 0;
-        MotorJoc.ferArrossegable(fitxa);
+        ferArrossegable(fitxa);
         this.#safata.appendChild(fitxa);
     }
 
     afegirCasella(casella) {
         casella.tabIndex = 0;
-        MotorJoc.ferCasella(casella, (fitxa) => this.#colocar(fitxa, casella));
+        ferCasella(casella, (fitxa) => this.#colocar(fitxa, casella));
     }
 
     tornarASafata(fitxa) {
@@ -191,7 +191,7 @@ const NIVELLS = [
                 linia.appendChild(punt);
             });
 
-            MotorJoc.barrejar(FETS_ASCENS).forEach(({ id, titol }) => {
+            barrejar(FETS_ASCENS).forEach(({ id, titol }) => {
                 const fitxa = omplir(clonar('plantilla-fitxa'), { '.fitxa-etiqueta': 'FET', '.fitxa-titol': titol });
                 fitxa.id = `fet-${id}`;
                 fitxa.dataset.id = id;
@@ -292,7 +292,7 @@ const NIVELLS = [
                 carpetes.appendChild(carpeta);
             });
 
-            MotorJoc.barrejar(MESURES).forEach(({ id, etiqueta, titol }) => {
+            barrejar(MESURES).forEach(({ id, etiqueta, titol }) => {
                 const fitxa = omplir(clonar('plantilla-fitxa'), { '.fitxa-etiqueta': etiqueta, '.fitxa-titol': titol });
                 fitxa.id = `mesura-${id}`;
                 fitxa.dataset.id = id;
@@ -353,18 +353,18 @@ const NIVELLS = [
                 motor.repteSuperat();
             };
 
-            MotorJoc.barrejar(PARELLES).forEach(({ id, any, causa }) => {
+            barrejar(PARELLES).forEach(({ id, any, causa }) => {
                 const boto = omplir(clonar('plantilla-parella'), { '.fitxa-etiqueta': any, '.parella-text': causa });
                 boto.id = `causa-${id}`;
                 boto.dataset.id = id;
-                MotorJoc.ferArrossegable(boto);
+                ferArrossegable(boto);
                 causes.appendChild(boto);
             });
 
-            MotorJoc.barrejar(PARELLES).forEach(({ id, consequencia }) => {
+            barrejar(PARELLES).forEach(({ id, consequencia }) => {
                 const boto = omplir(clonar('plantilla-parella'), { '.fitxa-etiqueta': 'CONSEQÜÈNCIA', '.parella-text': consequencia });
                 boto.dataset.id = id;
-                MotorJoc.ferCasella(boto, (causa) => unir(causa, boto));
+                ferCasella(boto, (causa) => unir(causa, boto));
                 consequencies.appendChild(boto);
             });
 

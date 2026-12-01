@@ -1,12 +1,16 @@
 /* =========================================================
-   Arxiu Històric · Motor comú dels jocs (joc-comu.js)
+   Arxiu Històric · Motor comú dels jocs (motor-joc.js)
 
    Gestiona tot el que és igual als tres jocs: nivells, temps,
-   intents, pistes de la Núria, puntuació, rècords, nivell on
-   s'havia quedat l'usuari, modals, mètriques i desar cada partida
-   a la base de dades.
+   intents, pistes de la Núria, puntuació, rècords, modals,
+   mètriques i desar cada partida a la base de dades.
    Cada joc només programa la mecànica dels seus nivells i avisa
    el motor quan l'usuari encerta o falla.
+
+   Fitxers del motor (la plantilla els carrega en aquest ordre):
+       magatzem-joc.js   classe MagatzemJoc: rècords i nivell desats (localStorage)
+       arrossegar.js     ferArrossegable() i ferCasella(): Drag and Drop
+       motor-joc.js      aquest fitxer: regles, barrejar() i classe MotorJoc
 
    Estructura que segueixen els tres jocs ({codi} = italia, alemanya, espanya):
        resources/views/jocs/{codi}.blade.php
@@ -20,20 +24,18 @@
            apartat propi del joc al final de la secció 6.
        Codi amb 4 espais, cometes simples i noms en català.
 
-   El rècord i el nivell on s'havia quedat ja els desa el motor:
-   els jocs no han de fer servir localStorage per a això.
-   Les partides també les envia el motor al servidor (POST /partides):
-   els jocs no han de fer cap fetch per desar-les.
+   El rècord, el nivell on s'havia quedat i les partides (POST /partides)
+   ja els desa el motor: els jocs no han de fer servir localStorage ni fetch.
 
    Ús des del JS de cada joc (per exemple, public/js/italia.js):
 
        const motor = new MotorJoc({
            nivells: [
                {
-                   titol: "Ordena els fets que van portar Mussolini al poder",
-                   instruccio: "Arrossega cada fitxa al seu any i prem «Comprova».",
-                   nuria: "Comença pel final de la Gran Guerra.",
-                   pistes: ["Primera pista…", "Segona pista…"],
+                   titol: 'Ordena els fets que van portar Mussolini al poder',
+                   instruccio: 'Arrossega cada fitxa al seu any i prem «Comprova».',
+                   nuria: 'Comença pel final de la Gran Guerra.',
+                   pistes: ['Primera pista…', 'Segona pista…'],
                    reptes: 4,
                    preparar(zona, motor) {
                        // Crea els elements del nivell dins de `zona`
@@ -47,91 +49,64 @@
            ],
        });
 
-   Mètodes que poden fer servir els jocs:
-       motor.encert()             → una resposta correcta (estadística)
-       motor.error()              → resta un intent i punts
-       motor.repteSuperat()       → avança el progrés; en acabar els reptes, supera el nivell
-       motor.diuNuria(text)       → canvia el text de la bafarada de la Núria
-       motor.nivell               → número del nivell actual
-       motor.punts                → punts que porta el nivell actual
-       MotorJoc.barrejar(llista)  → còpia de la llista en ordre aleatori
+   El que poden fer servir els jocs:
+       motor.encert()               → una resposta correcta (estadística)
+       motor.error()                → resta un intent i punts
+       motor.repteSuperat()         → avança el progrés; en acabar els reptes, supera el nivell
+       motor.diuNuria(text)         → canvia el text de la bafarada de la Núria
+       barrejar(llista)             → còpia de la llista en ordre aleatori
+       ferArrossegable(fitxa)       → (arrossegar.js) la fitxa es pot arrossegar
+       ferCasella(casella, funcio)  → (arrossegar.js) s'hi poden deixar fitxes
+       INTENTS                      → intents de cada nivell
    ========================================================= */
 
-/* =========================================================
-   Magatzem del joc (localStorage)
+/* ---------- Regles comunes als tres jocs ---------- */
 
-   Desa el nivell on s'ha quedat l'usuari i el rècord de cada
-   nivell. Les claus porten l'usuari i el joc perquè dos usuaris
-   del mateix navegador no es barregin:
-       arxiu-historic.{usuari}.{codi}.nivell
-       arxiu-historic.{usuari}.{codi}.record-{nivell}
-   ========================================================= */
+// Proposta de puntuació (encara per acordar amb l'equip): es canvia només aquí
+const PUNTS_INICIALS = 1000;
+const PUNTS_PER_PISTA = 50;
+const PUNTS_PER_ERROR = 100;
+const PUNTS_PER_SEGON = 1;
+const INTENTS = 3;
 
-class MagatzemJoc {
-    #prefix;
+// Dificultat de cada nivell: pistes màximes i límit de temps (en segons, null = sense límit)
+const DIFICULTAT = {
+    1: { pistes: Infinity, temps: null, text: 'Pistes il·limitades, sense límit de temps.' },
+    2: { pistes: 3, temps: null, text: 'Màxim 3 pistes.' },
+    3: { pistes: 1, temps: 180, text: 'Només 1 pista i temporitzador.' },
+};
 
-    /**
-     * @param {string} usuari Id de l'usuari (data-usuari de la plantilla)
-     * @param {string} codi Codi del joc (data-codi de la plantilla)
-     */
-    constructor(usuari, codi) {
-        this.#prefix = `arxiu-historic.${usuari}.${codi}`;
+/**
+ * Torna una còpia de la llista en ordre aleatori (algorisme de Fisher-Yates).
+ * Recorre la llista del final al principi i canvia cada element per un
+ * de les posicions anteriors triat a l'atzar. No modifica l'original.
+ * @param {Array} llista
+ * @returns {Array}
+ */
+function barrejar(llista) {
+    const copia = llista.slice();
+
+    for (let i = copia.length - 1; i > 0; i--) {
+        const j = Math.floor(Math.random() * (i + 1));
+        const temporal = copia[i];
+        copia[i] = copia[j];
+        copia[j] = temporal;
     }
-
-    /**
-     * @param {string} clau
-     * @param {*} perDefecte Valor si no hi ha res desat o no es pot llegir
-     */
-    llegir(clau, perDefecte = null) {
-        try {
-            const valor = localStorage.getItem(`${this.#prefix}.${clau}`);
-            return valor === null ? perDefecte : JSON.parse(valor);
-        } catch {
-            return perDefecte; // navegació privada o dada malmesa
-        }
-    }
-
-    /**
-     * @param {string} clau
-     * @param {*} valor Qualsevol valor que es pugui passar a JSON
-     */
-    desar(clau, valor) {
-        try {
-            localStorage.setItem(`${this.#prefix}.${clau}`, JSON.stringify(valor));
-        } catch {
-            // Navegació privada o sense espai: el joc continua sense desar
-        }
-    }
+    return copia;
 }
 
 class MotorJoc {
-    /* ---------- Regles comunes als tres jocs ---------- */
-
-    // Proposta de puntuació (encara per acordar amb l'equip): es canvia només aquí
-    static PUNTS_INICIALS = 1000;
-    static PUNTS_PER_PISTA = 50;
-    static PUNTS_PER_ERROR = 100;
-    static PUNTS_PER_SEGON = 1;
-    static INTENTS = 3;
-
-    // Dificultat de cada nivell: pistes màximes i límit de temps (en segons, null = sense límit)
-    static DIFICULTAT = {
-        1: { pistes: Infinity, temps: null, text: 'Pistes il·limitades, sense límit de temps.' },
-        2: { pistes: 3, temps: null, text: 'Màxim 3 pistes.' },
-        3: { pistes: 1, temps: 180, text: 'Només 1 pista i temporitzador.' },
-    };
-
     /* ---------- Estat privat ---------- */
 
     #nivells;
     #el = {};           // referències als elements del DOM de la carcassa
     #codi;
-    #magatzem;          // rècords i nivell on s'ha quedat (localStorage)
+    #magatzem;          // rècords i nivell on s'ha quedat (magatzem-joc.js)
 
     #nivellActual = 1;
     #segons = 0;
     #idInterval = null;
-    #intents = MotorJoc.INTENTS;
+    #intents = INTENTS;
     #errors = 0;
     #encerts = 0;
     #pistesUsades = 0;
@@ -147,7 +122,7 @@ class MotorJoc {
      * @param {{ nivells: Array<object> }} config Nivells del joc (vegeu l'exemple de dalt)
      */
     constructor(config) {
-        if (!config || !Array.isArray(config.nivells) || config.nivells.length === 0) {
+        if (!config || !config.nivells || config.nivells.length === 0) {
             throw new Error('MotorJoc: cal passar un array de nivells.');
         }
 
@@ -165,7 +140,7 @@ class MotorJoc {
         // Nivell on comença l'usuari: el més alt entre el del servidor
         // (data-nivell-inicial) i el que es va desar l'última vegada
         const nivellServidor = Number(document.body.dataset.nivellInicial) || 1;
-        const nivellDesat = Number(this.#magatzem.llegir('nivell', 1)) || 1;
+        const nivellDesat = this.#magatzem.llegir('nivell') || 1;
         const nivellInicial = Math.max(nivellServidor, nivellDesat);
         this.#carregarNivell(Math.min(Math.max(1, nivellInicial), this.#nivells.length));
     }
@@ -173,30 +148,6 @@ class MotorJoc {
     /* =========================================================
        MÈTODES PÚBLICS (els fan servir els jocs)
        ========================================================= */
-
-    /** Número del nivell actual (1, 2 o 3) */
-    get nivell() {
-        return this.#nivellActual;
-    }
-
-    /** Punts que porta el nivell actual (els mateixos que mostra el marcador) */
-    get punts() {
-        return this.#puntsNivell();
-    }
-
-    /**
-     * Torna una còpia de la llista en ordre aleatori (algorisme de Fisher-Yates)
-     * @param {Array} llista
-     * @returns {Array}
-     */
-    static barrejar(llista) {
-        const copia = [...llista];
-        for (let i = copia.length - 1; i > 0; i--) {
-            const j = Math.floor(Math.random() * (i + 1));
-            [copia[i], copia[j]] = [copia[j], copia[i]];
-        }
-        return copia;
-    }
 
     /** L'usuari ha encertat una resposta o una peça */
     encert() {
@@ -249,58 +200,6 @@ class MotorJoc {
     }
 
     /* =========================================================
-       AJUDES PER AL DRAG AND DROP (jocs 1 i 3)
-       ========================================================= */
-
-    /**
-     * Fa arrossegable una fitxa. Cal que tingui un id únic.
-     * @param {HTMLElement} element
-     */
-    static ferArrossegable(element) {
-        element.draggable = true;
-        element.addEventListener('dragstart', MotorJoc.#iniciArrossegar);
-        element.addEventListener('dragend', MotorJoc.#fiArrossegar);
-    }
-
-    /**
-     * Converteix un element en una casella on es poden deixar fitxes.
-     * @param {HTMLElement} casella
-     * @param {(fitxa: HTMLElement, casella: HTMLElement) => void} quanDeixen Funció que s'executa en deixar-hi una fitxa
-     */
-    static ferCasella(casella, quanDeixen) {
-        casella.addEventListener('dragenter', MotorJoc.#permetreDeixar);
-        casella.addEventListener('dragover', MotorJoc.#permetreDeixar);
-        casella.addEventListener('dragleave', MotorJoc.#sortirCasella);
-        casella.addEventListener('drop', (e) => {
-            e.preventDefault();
-            e.currentTarget.classList.remove('drag-over');
-
-            const fitxa = document.getElementById(e.dataTransfer.getData('text/plain'));
-            if (fitxa) {
-                quanDeixen(fitxa, e.currentTarget);
-            }
-        });
-    }
-
-    static #iniciArrossegar(e) {
-        e.dataTransfer.setData('text/plain', e.currentTarget.id);
-        e.currentTarget.classList.add('arrossegant');
-    }
-
-    static #fiArrossegar(e) {
-        e.currentTarget.classList.remove('arrossegant');
-    }
-
-    static #permetreDeixar(e) {
-        e.preventDefault(); // obligatori a dragenter i dragover perquè salti el drop
-        e.currentTarget.classList.add('drag-over');
-    }
-
-    static #sortirCasella(e) {
-        e.currentTarget.classList.remove('drag-over');
-    }
-
-    /* =========================================================
        PREPARACIÓ
        ========================================================= */
 
@@ -333,6 +232,7 @@ class MotorJoc {
             estatRecord: document.querySelector('#estat-record'),
 
             modal: document.querySelector('#modal'),
+            modalCaixa: document.querySelector('.modal-caixa'),
             modalEyebrow: document.querySelector('#modal-eyebrow'),
             modalTitol: document.querySelector('#modal-titol'),
             modalText: document.querySelector('#modal-text'),
@@ -359,7 +259,7 @@ class MotorJoc {
 
         this.#nivellActual = numero;
         this.#segons = 0;
-        this.#intents = MotorJoc.INTENTS;
+        this.#intents = INTENTS;
         this.#errors = 0;
         this.#encerts = 0;
         this.#pistesUsades = 0;
@@ -372,18 +272,20 @@ class MotorJoc {
         const nivell = this.#dadesNivell();
 
         // Textos del repte
-        this.#el.titol.textContent = nivell.titol ?? '';
-        this.#el.instruccio.textContent = nivell.instruccio ?? '';
-        this.diuNuria(nivell.nuria ?? 'Quan vulguis una pista, demana-me-la.');
+        this.#el.titol.textContent = nivell.titol;
+        this.#el.instruccio.textContent = nivell.instruccio;
+        this.diuNuria(nivell.nuria || 'Quan vulguis una pista, demana-me-la.');
 
         // Botó «Comprova» només si el nivell el fa servir
-        this.#el.botoComprova.classList.toggle('ocult', typeof nivell.comprovar !== 'function');
-
-        // Mecànica del joc
-        if (typeof nivell.preparar === 'function') {
-            this.#el.zona.replaceChildren();
-            nivell.preparar(this.#el.zona, this);
+        if (typeof nivell.comprovar === 'function') {
+            this.#el.botoComprova.classList.remove('ocult');
+        } else {
+            this.#el.botoComprova.classList.add('ocult');
         }
+
+        // Mecànica del joc: buidem la zona i el joc hi posa les peces del nivell
+        this.#el.zona.replaceChildren();
+        nivell.preparar(this.#el.zona, this);
 
         this.#actualitzarIndicadorNivells();
         this.#actualitzarProgres();
@@ -399,12 +301,12 @@ class MotorJoc {
 
     #mostrarBriefing() {
         const nivell = this.#dadesNivell();
-        const dificultat = MotorJoc.DIFICULTAT[this.#nivellActual];
+        const dificultat = DIFICULTAT[this.#nivellActual];
 
         this.#obrirModal({
             eyebrow: `NIVELL ${this.#nivellActual} · ${this.#nomNivell()}`,
-            titol: nivell.titol ?? '',
-            text: `${nivell.instruccio ?? ''} ${dificultat ? dificultat.text : ''}`,
+            titol: nivell.titol,
+            text: `${nivell.instruccio} ${dificultat ? dificultat.text : ''}`,
             botons: [
                 { text: 'COMENÇA', classe: 'btn-joc--principal', accio: () => this.#reprendre() },
             ],
@@ -422,7 +324,7 @@ class MotorJoc {
 
         // Marca el nivell com a resolt a l'indicador
         const indicador = this.#indicador(this.#nivellActual);
-        if (indicador) {
+        if (indicador !== null) {
             indicador.dataset.estat = 'resolt';
         }
 
@@ -437,10 +339,10 @@ class MotorJoc {
             titol: esUltim ? 'Has resolt l\'últim nivell' : 'Nivell superat',
             text: nouRecord ? `Nou rècord en aquest nivell: ${punts} punts!` : '',
             resum: [
-                ['TEMPS', this.#formatTemps(this.#segons)],
-                ['ERRORS', this.#errors],
-                ['PISTES', this.#pistesUsades],
-                ['PUNTS', punts],
+                { etiqueta: 'TEMPS', valor: this.#formatTemps(this.#segons) },
+                { etiqueta: 'ERRORS', valor: this.#errors },
+                { etiqueta: 'PISTES', valor: this.#pistesUsades },
+                { etiqueta: 'PUNTS', valor: punts },
             ],
             botons: [
                 esUltim
@@ -518,7 +420,7 @@ class MotorJoc {
         if (!this.#nivellEnCurs) {
             return;
         }
-        const pistes = this.#dadesNivell().pistes ?? [];
+        const pistes = this.#pistesDelNivell();
 
         if (this.#pistesUsades >= this.#pistesMaximes() || this.#pistesUsades >= pistes.length) {
             this.diuNuria('Ja no et puc donar més pistes en aquest nivell.');
@@ -553,6 +455,7 @@ class MotorJoc {
     #reprendre() {
         this.#tancarModal();
 
+        // Només un rellotge alhora: si ja n'hi ha un en marxa, no se'n crea un altre
         if (this.#idInterval === null) {
             this.#idInterval = setInterval(() => this.#tic(), 1000);
         }
@@ -578,10 +481,14 @@ class MotorJoc {
     /** En els nivells amb límit, el rellotge compta enrere */
     #actualitzarRellotge() {
         const limit = this.#tempsLimit();
-        const segonsAMostrar = limit === null ? this.#segons : Math.max(0, limit - this.#segons);
 
-        this.#el.temps.textContent = this.#formatTemps(segonsAMostrar);
-        this.#el.temps.classList.toggle('compte-enrere', limit !== null);
+        if (limit === null) {
+            this.#el.temps.textContent = this.#formatTemps(this.#segons);
+            this.#el.temps.classList.remove('compte-enrere');
+        } else {
+            this.#el.temps.textContent = this.#formatTemps(Math.max(0, limit - this.#segons));
+            this.#el.temps.classList.add('compte-enrere');
+        }
     }
 
     /** 84 → "01:24" */
@@ -597,10 +504,10 @@ class MotorJoc {
 
     /** Punts que porta el nivell actual (mai negatius) */
     #puntsNivell() {
-        const punts = MotorJoc.PUNTS_INICIALS
-            - this.#errors * MotorJoc.PUNTS_PER_ERROR
-            - this.#pistesUsades * MotorJoc.PUNTS_PER_PISTA
-            - this.#segons * MotorJoc.PUNTS_PER_SEGON;
+        const punts = PUNTS_INICIALS
+            - this.#errors * PUNTS_PER_ERROR
+            - this.#pistesUsades * PUNTS_PER_PISTA
+            - this.#segons * PUNTS_PER_SEGON;
 
         return Math.max(0, punts);
     }
@@ -619,10 +526,13 @@ class MotorJoc {
 
     #actualitzarPistes() {
         const maxim = this.#pistesMaximes();
-        const disponibles = this.#dadesNivell().pistes ?? [];
-        const queden = Math.min(maxim, disponibles.length) - this.#pistesUsades;
+        const queden = Math.min(maxim, this.#pistesDelNivell().length) - this.#pistesUsades;
 
-        this.#el.pistesValor.textContent = maxim === Infinity ? 'Il·limitades' : `${Math.max(0, queden)} de ${maxim}`;
+        if (maxim === Infinity) {
+            this.#el.pistesValor.textContent = 'Il·limitades';
+        } else {
+            this.#el.pistesValor.textContent = `${Math.max(0, queden)} de ${maxim}`;
+        }
         this.#el.botoPista.disabled = queden <= 0;
     }
 
@@ -635,7 +545,12 @@ class MotorJoc {
     /** Mostra el rècord del nivell actual a les estadístiques */
     #actualitzarRecord() {
         const record = this.#magatzem.llegir(`record-${this.#nivellActual}`);
-        this.#el.estatRecord.textContent = record?.punts ?? '—';
+
+        if (record === null) {
+            this.#el.estatRecord.textContent = '—';
+        } else {
+            this.#el.estatRecord.textContent = record;
+        }
     }
 
     /**
@@ -645,11 +560,11 @@ class MotorJoc {
      */
     #desarRecord(punts) {
         const record = this.#magatzem.llegir(`record-${this.#nivellActual}`);
-        if (record !== null && record.punts >= punts) {
+        if (record !== null && record >= punts) {
             return false;
         }
 
-        this.#magatzem.desar(`record-${this.#nivellActual}`, { punts, data: new Date().toISOString() });
+        this.#magatzem.desar(`record-${this.#nivellActual}`, punts);
         this.#actualitzarRecord();
         return true;
     }
@@ -657,10 +572,9 @@ class MotorJoc {
     #actualitzarProgres() {
         const total = this.#reptesDelNivell();
         const fets = Math.min(this.#reptesSuperats, total);
-        const nom = this.#nomNivell();
         const repteActual = Math.min(fets + 1, total);
 
-        this.#el.eyebrow.textContent = `NIVELL ${this.#nivellActual} · ${nom} · REPTE ${repteActual} DE ${total}`;
+        this.#el.eyebrow.textContent = `NIVELL ${this.#nivellActual} · ${this.#nomNivell()} · REPTE ${repteActual} DE ${total}`;
         this.#el.progresText.textContent = `${fets}/${total}`;
         this.#el.progresPle.style.width = `${(fets / total) * 100}%`;
         this.#el.progresBarra.setAttribute('aria-valuemax', total);
@@ -674,15 +588,12 @@ class MotorJoc {
 
             if (numero < this.#nivellActual) {
                 indicador.dataset.estat = 'resolt';
+                indicador.removeAttribute('aria-current');
             } else if (numero === this.#nivellActual) {
                 indicador.dataset.estat = 'actual';
-            } else {
-                indicador.dataset.estat = 'bloquejat';
-            }
-
-            if (numero === this.#nivellActual) {
                 indicador.setAttribute('aria-current', 'step');
             } else {
+                indicador.dataset.estat = 'bloquejat';
                 indicador.removeAttribute('aria-current');
             }
         });
@@ -693,21 +604,26 @@ class MotorJoc {
        ========================================================= */
 
     /**
-     * @param {{ eyebrow: string, titol: string, text: string, resum?: Array, botons: Array<{text: string, classe: string, accio: Function}> }} opcions
+     * Omple el modal comú i l'obre
+     * @param {{ eyebrow: string, titol: string, text: string, resum?: Array<{etiqueta: string, valor: *}>, botons: Array<{text: string, classe: string, accio: Function}> }} opcions
      */
     #obrirModal({ eyebrow, titol, text, resum, botons }) {
         this.#el.modalEyebrow.textContent = eyebrow;
         this.#el.modalTitol.textContent = titol;
         this.#el.modalText.textContent = text;
-        this.#el.modalText.classList.toggle('ocult', !text);
+        if (text) {
+            this.#el.modalText.classList.remove('ocult');
+        } else {
+            this.#el.modalText.classList.add('ocult');
+        }
 
-        // Resum de punts (només al modal de nivell superat)
+        // Resum de punts (només al modal de nivell superat): es treu l'anterior i, si cal, se'n posa un de nou
         const resumAnterior = this.#el.modal.querySelector('.modal-resum');
-        if (resumAnterior) {
+        if (resumAnterior !== null) {
             resumAnterior.remove();
         }
         if (resum) {
-            this.#el.modalBotons.before(this.#crearResum(resum));
+            this.#el.modalCaixa.insertBefore(this.#crearResum(resum), this.#el.modalBotons);
         }
 
         // Botons
@@ -715,7 +631,7 @@ class MotorJoc {
         for (const boto of botons) {
             const element = document.createElement('button');
             element.type = 'button';
-            element.className = `btn-joc ${boto.classe}`;
+            element.classList.add('btn-joc', boto.classe);
             element.textContent = boto.text;
             element.addEventListener('click', boto.accio);
             this.#el.modalBotons.appendChild(element);
@@ -725,7 +641,10 @@ class MotorJoc {
         document.body.classList.add('amb-modal');
 
         // El focus va a l'últim botó (l'acció principal) per poder jugar amb el teclat
-        this.#el.modalBotons.lastElementChild?.focus();
+        const ultimBoto = this.#el.modalBotons.lastElementChild;
+        if (ultimBoto !== null) {
+            ultimBoto.focus();
+        }
     }
 
     #tancarModal() {
@@ -733,16 +652,17 @@ class MotorJoc {
         document.body.classList.remove('amb-modal');
     }
 
+    /** Crea la llista <dl> del resum: una parella <dt>/<dd> per cada dada */
     #crearResum(dades) {
         const dl = document.createElement('dl');
-        dl.className = 'modal-resum';
+        dl.classList.add('modal-resum');
 
-        for (const [etiqueta, valor] of dades) {
+        for (const dada of dades) {
             const div = document.createElement('div');
             const dt = document.createElement('dt');
             const dd = document.createElement('dd');
-            dt.textContent = etiqueta;
-            dd.textContent = valor;
+            dt.textContent = dada.etiqueta;
+            dd.textContent = dada.valor;
             div.appendChild(dt);
             div.appendChild(dd);
             dl.appendChild(div);
@@ -774,12 +694,11 @@ class MotorJoc {
      * Desa la partida a la base de dades amb un POST a PartidaController@store.
      * Una fila per intent de nivell: guanyada en superar-lo, o perduda si
      * s'acaben els intents o el temps (llavors la puntuació és 0).
-     * La URL la posa la plantilla a data-url-partides. Si falla la connexió,
-     * el joc continua igualment: només es perd aquesta fila.
+     * La URL la posa la plantilla a data-url-partides.
      * @param {boolean} guanyada
      * @param {number} punts
      */
-    async #desarPartida(guanyada, punts) {
+    #desarPartida(guanyada, punts) {
         const url = document.body.dataset.urlPartides;
         if (!url) {
             return;
@@ -788,28 +707,33 @@ class MotorJoc {
         const dades = {
             codi: this.#codi,
             nivell: this.#nivellActual,
-            guanyada,
+            guanyada: guanyada,
             durada: this.#segons,
             errors: this.#errors,
             punts: guanyada ? punts : 0,
         };
+        const token = document.querySelector('meta[name="csrf-token"]').content;
 
-        try {
-            const resposta = await fetch(url, {
-                method: 'POST',
-                headers: {
-                    'Content-Type': 'application/json',
-                    Accept: 'application/json',
-                    'X-CSRF-TOKEN': document.querySelector('meta[name="csrf-token"]')?.content ?? '',
-                },
-                body: JSON.stringify(dades),
+        // fetch és asíncron, com setTimeout: envia la petició i el joc continua sense esperar.
+        // Quan arriba la resposta s'executa el callback de then; si no hi ha connexió, el de catch.
+        // Si falla, el joc continua igualment: només es perd aquesta fila.
+        fetch(url, {
+            method: 'POST',
+            headers: {
+                'Content-Type': 'application/json',
+                'Accept': 'application/json',
+                'X-CSRF-TOKEN': token,
+            },
+            body: JSON.stringify(dades),
+        })
+            .then((resposta) => {
+                if (!resposta.ok) {
+                    console.warn(`No s'ha pogut desar la partida (HTTP ${resposta.status})`);
+                }
+            })
+            .catch((error) => {
+                console.warn('No s\'ha pogut desar la partida:', error);
             });
-            if (!resposta.ok) {
-                throw new Error(`HTTP ${resposta.status}`);
-            }
-        } catch (error) {
-            console.warn('No s\'ha pogut desar la partida:', error);
-        }
     }
 
     /**
@@ -842,23 +766,28 @@ class MotorJoc {
     }
 
     #reptesDelNivell() {
-        return this.#dadesNivell().reptes ?? 1;
+        return this.#dadesNivell().reptes || 1;
+    }
+
+    #pistesDelNivell() {
+        return this.#dadesNivell().pistes || [];
     }
 
     #pistesMaximes() {
-        const dificultat = MotorJoc.DIFICULTAT[this.#nivellActual];
-        return dificultat ? dificultat.pistes : Infinity;
+        const dificultat = DIFICULTAT[this.#nivellActual];
+        if (dificultat) {
+            return dificultat.pistes;
+        }
+        return Infinity;
     }
 
-    /** Límit de temps del nivell: el del joc si en defineix un, si no el comú */
+    /** Límit de temps del nivell en segons, o null si no en té */
     #tempsLimit() {
-        const nivell = this.#dadesNivell();
-        if (nivell.tempsLimit !== undefined) {
-            return nivell.tempsLimit;
+        const dificultat = DIFICULTAT[this.#nivellActual];
+        if (dificultat) {
+            return dificultat.temps;
         }
-
-        const dificultat = MotorJoc.DIFICULTAT[this.#nivellActual];
-        return dificultat ? dificultat.temps : null;
+        return null;
     }
 
     #indicador(numero) {
@@ -867,6 +796,9 @@ class MotorJoc {
 
     #nomNivell() {
         const indicador = this.#indicador(this.#nivellActual);
-        return indicador ? indicador.querySelector('.indicador-nom').textContent.toUpperCase() : '';
+        if (indicador === null) {
+            return '';
+        }
+        return indicador.querySelector('.indicador-nom').textContent.toUpperCase();
     }
 }
