@@ -21,7 +21,7 @@
         @yield('styles')
     </head>
 
-    {{-- Les dades que necessita el motor (joc-comu.js) van als atributs data-* --}}
+    {{-- Les dades que necessita el motor (motor-joc.js) van als atributs data-* --}}
     <body class="pagina-joc joc-{{ $codi }}"
           data-codi="{{ $codi }}"
           data-usuari="{{ auth()->id() }}"
@@ -168,7 +168,10 @@
             @csrf
         </form>
 
-        <script src="{{ asset('js/joc-comu.js') }}"></script>
+        {{-- El motor comú (public/js/comu), en aquest ordre: motor-joc.js fa servir les classes i funcions dels dos primers --}}
+        <script src="{{ asset('js/comu/magatzem-joc.js') }}"></script>
+        <script src="{{ asset('js/comu/arrossegar.js') }}"></script>
+        <script src="{{ asset('js/comu/motor-joc.js') }}"></script>
         @yield('scripts')
     </body>
 </html>

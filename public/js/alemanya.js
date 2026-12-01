@@ -1,7 +1,7 @@
 /* Arxiu Històric · Alemanya (1919 – 1945)
    Registre d'entrada (formulari) → N1 línia cronològica · N2 targetes · N3 telegrames.
    L'HTML és a les <template> de jocs/alemanya.blade.php i l'aspecte a joc.css.
-   El rècord i el nivell on s'havia quedat el jugador els porta el motor (joc-comu.js). */
+   El rècord i el nivell on s'havia quedat el jugador els porta el motor (motor-joc.js). */
 
 /* ---------- Utilitats ---------- */
 
@@ -66,7 +66,7 @@ class LiniaCronologica {
                 this.#clicar(e.target);
             }
         });
-        MotorJoc.ferCasella(this.safata, (fitxa) => this.retornar(fitxa));
+        ferCasella(this.safata, (fitxa) => this.retornar(fitxa));
     }
 
     afegirAny(any) {
@@ -75,7 +75,7 @@ class LiniaCronologica {
         punt.querySelector('.linia-temps-any').textContent = any;
         casella.dataset.any = any;
         casella.tabIndex = 0;
-        MotorJoc.ferCasella(casella, (fitxa) => this.deixar(fitxa, casella));
+        ferCasella(casella, (fitxa) => this.deixar(fitxa, casella));
         this.arrel.querySelector('.linia-temps').appendChild(punt);
     }
 
@@ -84,7 +84,7 @@ class LiniaCronologica {
         fitxa.id = `fet-${any}`;
         fitxa.dataset.any = any;
         fitxa.tabIndex = 0;
-        MotorJoc.ferArrossegable(fitxa);
+        ferArrossegable(fitxa);
         this.safata.appendChild(fitxa);
     }
 
@@ -201,7 +201,7 @@ const NIVELLS = [
             // Component nou a cada partida: el listener delegat no es duplica en reiniciar
             this.linia = new LiniaCronologica(clonar('plantilla-linia'));
             FETS_WEIMAR.forEach(({ any }) => this.linia.afegirAny(any));
-            MotorJoc.barrejar(FETS_WEIMAR).forEach((fet) => this.linia.afegirFet(fet));
+            barrejar(FETS_WEIMAR).forEach((fet) => this.linia.afegirFet(fet));
             zona.appendChild(this.linia.arrel);
         },
 
@@ -231,7 +231,7 @@ const NIVELLS = [
         reptes: CONCEPTES_NAZISME.length,
 
         preparar(zona, motor) {
-            const preguntes = MotorJoc.barrejar(CONCEPTES_NAZISME);
+            const preguntes = barrejar(CONCEPTES_NAZISME);
             let actual = 0;
 
             const documentArxiu = clonar('plantilla-document');
@@ -242,7 +242,7 @@ const NIVELLS = [
 
             const targetes = document.createElement('div');
             targetes.className = 'targetes';
-            targetes.append(...MotorJoc.barrejar(CONCEPTES_NAZISME).map(({ nom, any, il }) => {
+            targetes.append(...barrejar(CONCEPTES_NAZISME).map(({ nom, any, il }) => {
                 const targeta = posarText(clonar('plantilla-targeta'), { '.fitxa-etiqueta': any, '.fitxa-titol': nom });
                 targeta.dataset.nom = nom;
                 targeta.querySelector('.targeta-imatge').appendChild(clonar(il));
@@ -286,7 +286,7 @@ const NIVELLS = [
         reptes: 5,
 
         preparar(zona, motor) {
-            const telegrames = MotorJoc.barrejar(TELEGRAMES);
+            const telegrames = barrejar(TELEGRAMES);
             const historial = []; // { correcte } de cada telegrama arxivat
 
             const punts = document.createElement('ol');
@@ -307,12 +307,12 @@ const NIVELLS = [
                     '.telegrama-text': telegrames[num].text,
                 });
                 telegrama.id = `telegrama-${num}`;
-                MotorJoc.ferArrossegable(telegrama);
+                ferArrossegable(telegrama);
                 origen.replaceChildren(telegrama);
             };
 
             // Nivell acabat (superat, sense intents o sense telegrames): no s'arxiva res més
-            const acabat = () => encerts() >= this.reptes || errors() >= MotorJoc.INTENTS
+            const acabat = () => encerts() >= this.reptes || errors() >= INTENTS
                 || historial.length >= telegrames.length;
 
             const arxivar = (safata) => {
@@ -356,7 +356,7 @@ const NIVELLS = [
                     arxivar(safata);
                 }
             });
-            safates.querySelectorAll('.safata-vf').forEach((safata) => MotorJoc.ferCasella(safata, () => arxivar(safata)));
+            safates.querySelectorAll('.safata-vf').forEach((safata) => ferCasella(safata, () => arxivar(safata)));
 
             mostrarTelegrama();
             zona.append(punts, origen, safates);

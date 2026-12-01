@@ -35,18 +35,18 @@ class TaulerFitxes {
                 this.#clic(e.target);
             }
         });
-        MotorJoc.ferCasella(this.safata, (fitxa) => this.tornarASafata(fitxa));
+        ferCasella(this.safata, (fitxa) => this.tornarASafata(fitxa));
     }
 
     afegirFitxa(fitxa) {
         fitxa.tabIndex = 0;
-        MotorJoc.ferArrossegable(fitxa);
+        ferArrossegable(fitxa);
         this.safata.appendChild(fitxa);
     }
 
     afegirLloc(lloc) {
         lloc.tabIndex = 0;
-        MotorJoc.ferCasella(lloc, (fitxa) => this.colocar(fitxa, lloc));
+        ferCasella(lloc, (fitxa) => this.colocar(fitxa, lloc));
     }
 
     colocar(fitxa, lloc) {
@@ -169,7 +169,7 @@ const NIVELLS = [
                 this.tauler.afegirLloc(agulla);
             });
 
-            MotorJoc.barrejar(FETS_REPUBLICA).forEach(({ id, any, titol }) => {
+            barrejar(FETS_REPUBLICA).forEach(({ id, any, titol }) => {
                 const fitxa = omplir(clonar('plantilla-fitxa'), { '.fitxa-etiqueta': `${any} · FET`, '.fitxa-titol': titol });
                 fitxa.id = `fet-${id}`;
                 fitxa.dataset.id = id;
@@ -207,7 +207,7 @@ const NIVELLS = [
         reptes: CONCEPTES_GUERRA.length,
 
         preparar(zona, motor) {
-            const preguntes = MotorJoc.barrejar(CONCEPTES_GUERRA);
+            const preguntes = barrejar(CONCEPTES_GUERRA);
             let actual = 0;
 
             const documentArxiu = clonar('plantilla-document');
@@ -218,7 +218,7 @@ const NIVELLS = [
 
             const targetes = document.createElement('div');
             targetes.className = 'targetes';
-            targetes.append(...MotorJoc.barrejar(CONCEPTES_GUERRA).map(({ nom, any, il }) => {
+            targetes.append(...barrejar(CONCEPTES_GUERRA).map(({ nom, any, il }) => {
                 const targeta = omplir(clonar('plantilla-targeta'), { '.fitxa-etiqueta': any, '.fitxa-titol': nom });
                 targeta.dataset.nom = nom;
                 targeta.querySelector('.targeta-imatge').appendChild(clonar(il));
@@ -262,7 +262,7 @@ const NIVELLS = [
         reptes: FETS_FRANQUISME.length,
 
         preparar(zona, motor) {
-            const fets = MotorJoc.barrejar(FETS_FRANQUISME);
+            const fets = barrejar(FETS_FRANQUISME);
             let actual = 0;
 
             const resultats = document.createElement('ol');
