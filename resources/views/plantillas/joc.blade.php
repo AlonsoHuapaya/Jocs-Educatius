@@ -168,10 +168,10 @@
             @csrf
         </form>
 
-        {{-- El motor comú, en aquest ordre: motor-joc.js fa servir les classes i funcions dels dos primers --}}
-        <script src="{{ asset('js/magatzem-joc.js') }}"></script>
-        <script src="{{ asset('js/arrossegar.js') }}"></script>
-        <script src="{{ asset('js/motor-joc.js') }}"></script>
+        {{-- El motor comú (public/js/comu), en aquest ordre: motor-joc.js fa servir les classes i funcions dels dos primers --}}
+        <script src="{{ asset('js/comu/magatzem-joc.js') }}"></script>
+        <script src="{{ asset('js/comu/arrossegar.js') }}"></script>
+        <script src="{{ asset('js/comu/motor-joc.js') }}"></script>
         @yield('scripts')
     </body>
 </html>

@@ -7,7 +7,7 @@
    Cada joc només programa la mecànica dels seus nivells i avisa
    el motor quan l'usuari encerta o falla.
 
-   Fitxers del motor (la plantilla els carrega en aquest ordre):
+   Fitxers del motor, a public/js/comu (la plantilla els carrega en aquest ordre):
        magatzem-joc.js   classe MagatzemJoc: rècords i nivell desats (localStorage)
        arrossegar.js     ferArrossegable() i ferCasella(): Drag and Drop
        motor-joc.js      aquest fitxer: regles, barrejar() i classe MotorJoc
