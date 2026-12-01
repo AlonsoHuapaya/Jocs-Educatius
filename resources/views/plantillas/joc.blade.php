@@ -112,8 +112,6 @@
                 </div>
 
                 <div class="botonera">
-                    <button type="button" id="boto-reinicia" class="btn-joc btn-joc--fantasma">↻ REINICIA</button>
-                    <button type="button" id="boto-pista" class="btn-joc btn-joc--secundari">? DEMANA UNA PISTA</button>
                     <button type="button" id="boto-comprova" class="btn-joc btn-joc--principal">COMPROVA</button>
                 </div>
             </section>
@@ -138,6 +136,12 @@
                 <div class="pistes-disponibles">
                     <span>Pistes disponibles</span>
                     <span class="pistes-valor"><span id="pistes-valor">—</span><small>−50 punts cada una</small></span>
+                </div>
+
+                {{-- Accions de suport: demanar una pista i reiniciar el nivell --}}
+                <div class="panell-accions">
+                    <button type="button" id="boto-pista" class="btn-joc btn-joc--secundari">? DEMANA UNA PISTA</button>
+                    <button type="button" id="boto-reinicia" class="btn-joc btn-joc--fantasma">↻ REINICIA EL NIVELL</button>
                 </div>
 
                 {{-- Bloc de context del nivell (mapa, cronologia, peça del patró…), propi de cada joc --}}

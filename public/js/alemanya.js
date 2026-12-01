@@ -366,9 +366,9 @@ const NIVELLS = [
 
 /* ---------- Registre d'entrada i inici ---------- */
 
-/** Durant el registre s'amaguen la botonera i el progrés, que encara no fan res */
+/** Durant el registre s'amaguen la botonera, els botons del panell i el progrés, que encara no fan res */
 function mostrarControls(visibles) {
-    document.querySelectorAll('.botonera, .progres-nivell').forEach((element) => {
+    document.querySelectorAll('.botonera, .panell-accions, .progres-nivell').forEach((element) => {
         element.classList.toggle('ocult', !visibles);
     });
 }
