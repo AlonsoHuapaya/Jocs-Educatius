@@ -21,6 +21,7 @@ class RegistreController extends Controller
         $usuari->correu = $request->input('email');
         $usuari->contrasenya = bcrypt($request->input('password'));
         $usuari->progresJoc = 1;
+        $usuari->rol = 'usuari';
 
         $usuari->save();
 
