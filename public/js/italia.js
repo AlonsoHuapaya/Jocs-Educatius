@@ -138,7 +138,7 @@ function formatarAny(any) {
     return any < 1000 ? `${any} dC` : String(any);
 }
 
-// Nivell 2: l'etiqueta de cada fitxa és el nom en italià
+// Nivell 2: a les fitxes només hi surt el nom de l'aliment
 const CARPETES = [
     { id: 'seca', nom: 'Pasta seca', descripcio: 'Farina i aigua, assecada per guardar-la molt temps' },
     { id: 'farcida', nom: 'Pasta farcida', descripcio: 'Amaga carn, formatge o verdura a dins' },
@@ -146,14 +146,14 @@ const CARPETES = [
 ];
 
 const ALIMENTS = [
-    { id: 'espaguetis', carpeta: 'seca', etiqueta: 'SPAGHETTI', titol: 'Espaguetis: fils de pasta llargs i prims' },
-    { id: 'penne', carpeta: 'seca', etiqueta: 'PENNE', titol: 'Penne: tubs curts tallats en diagonal' },
-    { id: 'fusilli', carpeta: 'seca', etiqueta: 'FUSILLI', titol: 'Fusilli: pasta en forma d\'espiral' },
-    { id: 'raviolis', carpeta: 'farcida', etiqueta: 'RAVIOLI', titol: 'Raviolis: quadradets de pasta amb carn o formatge a dins' },
-    { id: 'tortellini', carpeta: 'farcida', etiqueta: 'TORTELLINI', titol: 'Tortel·linis: anelles de pasta farcides, típiques de Bolonya' },
-    { id: 'prosciutto', carpeta: 'altres', etiqueta: 'PROSCIUTTO', titol: 'Pernil curat, el més famós és el de Parma' },
-    { id: 'mozzarella', carpeta: 'altres', etiqueta: 'MOZZARELLA', titol: 'Mozzarella: formatge blanc i tou, el de la pizza' },
-    { id: 'parmesa', carpeta: 'altres', etiqueta: 'PARMIGIANO', titol: 'Parmesà: formatge dur que es ratlla sobre la pasta' },
+    { id: 'espaguetis', carpeta: 'seca', nom: 'Espaguetis' },
+    { id: 'penne', carpeta: 'seca', nom: 'Penne' },
+    { id: 'fusilli', carpeta: 'seca', nom: 'Fusilli' },
+    { id: 'raviolis', carpeta: 'farcida', nom: 'Raviolis' },
+    { id: 'tortellini', carpeta: 'farcida', nom: 'Tortel·linis' },
+    { id: 'prosciutto', carpeta: 'altres', nom: 'Prosciutto' },
+    { id: 'mozzarella', carpeta: 'altres', nom: 'Mozzarella' },
+    { id: 'parmesa', carpeta: 'altres', nom: 'Parmesà' },
 ];
 
 // Nivell 3: el número de cada parella és l'ordre en què van passar
@@ -283,8 +283,8 @@ const NIVELLS = [
 
                 // Encert: la fitxa es converteix en una tira dins de la caixa
                 const tira = clonar('plantilla-tira');
-                tira.textContent = aliment.titol;
-                tira.title = aliment.titol;
+                tira.textContent = aliment.nom;
+                tira.title = aliment.nom;
                 carpeta.querySelector('.carpeta-contingut').appendChild(tira);
                 fitxa.remove();
                 classificats++;
@@ -306,8 +306,8 @@ const NIVELLS = [
                 carpetes.appendChild(carpeta);
             });
 
-            barrejar(ALIMENTS).forEach(({ id, etiqueta, titol }) => {
-                const fitxa = omplir(clonar('plantilla-fitxa'), { '.fitxa-etiqueta': etiqueta, '.fitxa-titol': titol });
+            barrejar(ALIMENTS).forEach(({ id, nom }) => {
+                const fitxa = omplir(clonar('plantilla-fitxa'), { '.fitxa-etiqueta': 'ALIMENT', '.fitxa-titol': nom });
                 fitxa.id = `aliment-${id}`;
                 fitxa.dataset.id = id;
                 tauler.afegirFitxa(fitxa);
