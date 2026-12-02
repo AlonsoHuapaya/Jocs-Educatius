@@ -1,0 +1,244 @@
+/* =========================================================
+   Arxiu Històric · Panell d'administració
+   Fa servir les variables i els components de styles.css
+   ========================================================= */
+
+.pagina-admin .logo small {
+    font-family: var(--sans);
+    font-size: 11px;
+    letter-spacing: 3px;
+    color: var(--text-suau);
+}
+
+/* ---------- Menú ---------- */
+
+.admin-nav {
+    display: flex;
+    gap: 24px;
+}
+
+.admin-nav a {
+    color: var(--text-suau);
+    text-decoration: none;
+    font-size: 12px;
+    letter-spacing: 2px;
+    text-transform: uppercase;
+    padding-bottom: 4px;
+    border-bottom: 1px solid transparent;
+}
+
+.admin-nav a:hover,
+.admin-nav a.actiu {
+    color: var(--or);
+    border-bottom-color: var(--or);
+}
+
+.pagina-admin .usuari a.btn-text {
+    text-decoration: none;
+}
+
+/* ---------- Contingut ---------- */
+
+.admin-main {
+    max-width: 1200px;
+    margin: 0 auto;
+    padding: 40px;
+}
+
+.admin-titol {
+    font-family: var(--serif);
+    font-size: 40px;
+    font-weight: 500;
+    margin-bottom: 28px;
+}
+
+.admin-subtitol {
+    font-family: var(--serif);
+    font-size: 26px;
+    font-weight: 500;
+    color: var(--or-clar);
+    margin: 40px 0 16px;
+}
+
+.admin-context {
+    color: var(--text-suau);
+    margin-bottom: 24px;
+    font-size: 14px;
+}
+
+.admin-buit {
+    color: var(--text-suau);
+    font-style: italic;
+}
+
+.admin-errors {
+    border: 1px solid #a8665a;
+    background: #2e211d;
+    padding: 14px 18px;
+    margin-bottom: 24px;
+    font-size: 13px;
+    color: #d99b8d;
+}
+
+/* ---------- Xifres ---------- */
+
+.admin-xifres {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+    gap: 16px;
+}
+
+.admin-xifra {
+    background: var(--fons-targeta);
+    border: 1px solid var(--vora-suau);
+    padding: 20px 24px;
+}
+
+.admin-xifra small {
+    display: block;
+    color: var(--text-suau);
+    font-size: 10px;
+    letter-spacing: 2px;
+    text-transform: uppercase;
+    margin-bottom: 8px;
+}
+
+.admin-xifra strong {
+    font-family: var(--serif);
+    font-size: 40px;
+    font-weight: 600;
+    color: var(--or);
+}
+
+/* ---------- Taules ---------- */
+
+.admin-taula {
+    width: 100%;
+    border-collapse: collapse;
+    font-size: 13px;
+    background: var(--fons-panell);
+}
+
+.admin-taula th {
+    text-align: left;
+    font-size: 10px;
+    letter-spacing: 2px;
+    text-transform: uppercase;
+    color: var(--or);
+    font-weight: 500;
+    padding: 12px 14px;
+    border-bottom: 1px solid var(--vora);
+}
+
+.admin-taula td {
+    padding: 12px 14px;
+    border-bottom: 1px solid var(--vora-suau);
+}
+
+.admin-taula tbody tr:hover {
+    background: var(--fons-targeta);
+}
+
+.admin-accions {
+    display: flex;
+    align-items: center;
+    gap: 14px;
+}
+
+.admin-accions a {
+    text-decoration: none;
+}
+
+.btn-text--perill {
+    color: #d99b8d;
+}
+
+/* ---------- Filtres i formularis ---------- */
+
+.admin-filtres {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    margin-bottom: 24px;
+}
+
+.admin-filtres input,
+.admin-filtres select,
+.admin-form select {
+    padding: 12px;
+    background: #262620;
+    border: 1px solid var(--vora);
+    color: #eee8da;
+    font-family: var(--sans);
+}
+
+.admin-filtres input {
+    min-width: 280px;
+}
+
+.admin-form {
+    max-width: 520px;
+}
+
+.admin-form select {
+    width: 100%;
+    padding: 15px;
+}
+
+.admin-btn {
+    width: auto;
+    padding: 12px 24px;
+}
+
+.admin-btn--inline {
+    display: inline-block;
+}
+
+.admin-form-botons {
+    display: flex;
+    gap: 12px;
+    margin-top: 28px;
+}
+
+/* ---------- Paginació (pagination::simple-default) ---------- */
+
+.pagina-admin .pagination {
+    display: flex;
+    gap: 12px;
+    list-style: none;
+    margin-top: 20px;
+    font-size: 12px;
+}
+
+.pagina-admin .pagination a,
+.pagina-admin .pagination span {
+    color: var(--or);
+    text-decoration: none;
+}
+
+.pagina-admin .pagination .disabled span {
+    color: var(--text-suau);
+}
+
+/* ---------- Responsive ---------- */
+
+@media (max-width: 900px) {
+    .pagina-admin .capcalera {
+        flex-wrap: wrap;
+        padding: 16px 20px;
+    }
+
+    .admin-main {
+        padding: 24px 20px;
+        overflow-x: auto;
+    }
+
+    .admin-filtres {
+        flex-wrap: wrap;
+    }
+
+    .admin-filtres input {
+        min-width: 0;
+        width: 100%;
+    }
+}

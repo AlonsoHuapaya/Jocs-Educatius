@@ -1,19 +1,54 @@
 <?php
 
+use App\Http\Controllers\Admin\AdministradorController;
+use App\Http\Controllers\Admin\PanellController;
+use App\Http\Controllers\Admin\PartidaAdminController;
+use App\Http\Controllers\Admin\UsuariAdminController;
+use App\Http\Controllers\IniciController;
+use App\Http\Controllers\JocController;
+use App\Http\Controllers\LoginController;
+use App\Http\Controllers\PartidaController;
+use App\Http\Controllers\RegistreController;
 use Illuminate\Support\Facades\Route;
 
-Route::get('/', [App\Http\Controllers\RegistreController::class, 'index'])->name('vista_registre');
-Route::get('/login', [App\Http\Controllers\LoginController::class, 'index'])->name('login');
-Route::post('/registre', [App\Http\Controllers\RegistreController::class, 'store'])->name('registre.store');
-Route::post('/login', [App\Http\Controllers\LoginController::class, 'login'])->name('login.dades');
+Route::get('/', [RegistreController::class, 'index'])->name('vista_registre');
+Route::get('/login', [LoginController::class, 'index'])->name('login');
+Route::post('/registre', [RegistreController::class, 'store'])->name('registre.store');
+Route::post('/login', [LoginController::class, 'login'])->name('login.dades');
 
 Route::middleware('auth')->group(function () {
-    Route::get('/inici', [App\Http\Controllers\IniciController::class, 'index'])->name('inici');
-    Route::post('/logout', [App\Http\Controllers\LoginController::class, 'logout'])->name('logout');
+    Route::get('/inici', [IniciController::class, 'index'])->name('inici');
+    Route::post('/logout', [LoginController::class, 'logout'])->name('logout');
 
-    Route::get('/joc/{codi}', [App\Http\Controllers\JocController::class, 'show'])->name('joc.show');
-    Route::post('/joc/{codi}/superat', [App\Http\Controllers\JocController::class, 'superat'])->name('joc.superat');
+    Route::get('/joc/{codi}', [JocController::class, 'show'])->name('joc.show');
+    Route::post('/joc/{codi}/superat', [JocController::class, 'superat'])->name('joc.superat');
 
     // El joc hi envia cada partida acabada: nivell guanyat o perdut (de moment, només el d'Espanya)
-    Route::post('/partides', [App\Http\Controllers\PartidaController::class, 'store'])->name('partides.store');
+    Route::post('/partides', [PartidaController::class, 'store'])->name('partides.store');
 });
+
+// Panell d'administració: administradors i superadministradors
+Route::middleware(['auth', 'rol:administrador,superadministrador'])
+    ->prefix('admin')
+    ->name('admin.')
+    ->group(function () {
+        Route::get('/', [PanellController::class, 'index'])->name('index');
+
+        Route::resource('usuaris', UsuariAdminController::class)
+            ->only(['index', 'edit', 'update', 'destroy'])
+            ->parameters(['usuaris' => 'usuari']);
+
+        Route::resource('partides', PartidaAdminController::class)
+            ->only(['index', 'edit', 'update', 'destroy'])
+            ->parameters(['partides' => 'partida']);
+    });
+
+// Manteniment dels administradors: només el superadministrador
+Route::middleware(['auth', 'rol:superadministrador'])
+    ->prefix('superadmin')
+    ->name('superadmin.')
+    ->group(function () {
+        Route::resource('administradors', AdministradorController::class)
+            ->except(['show'])
+            ->parameters(['administradors' => 'administrador']);
+    });
