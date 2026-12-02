@@ -6,7 +6,7 @@
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <meta name="csrf-token" content="{{ csrf_token() }}">
 
-    <title>El teu recorregut | Arxiu Històric</title>
+    <title>El teu recorregut | Jocs per aprendre</title>
 
     <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,400;0,500;0,600;0,700;1,500&family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
     <link rel="stylesheet" href="{{ asset('css/styles.css') }}">
@@ -16,10 +16,10 @@
 
 {{-- ===================== CAPÇALERA ===================== --}}
 <header class="capcalera">
-    <div class="logo">ARXIU <span>HISTÒRIC</span></div>
+    <div class="logo">CULTURA <span>EUROPEA</span></div>
 
-    <div class="progres" aria-label="Expedients resolts: {{ $completats }} de {{ $jocs->count() }}">
-        <span class="progres-text">Expedients resolts</span>
+    <div class="progres" aria-label="Parades completades: {{ $completats }} de {{ $jocs->count() }}">
+        <span class="progres-text">Parades completades</span>
         <span class="progres-barres">
             @foreach ($jocs as $joc)
                 <i class="progres-barra progres-barra--{{ $joc['estat'] }}"></i>
@@ -49,12 +49,12 @@
     <section class="mapa-zona">
         <div class="mapa-cap">
             <div class="eyebrow">El teu recorregut</div>
-            <h1>Europa, <span>1919 – 1975</span></h1>
-            <p>Tria un país al mapa. Resol el seu expedient per desbloquejar el següent.</p>
+            <h1>Europa</h1>
+            <p>Tria un país al mapa. Supera els seus reptes per desbloquejar la parada següent.</p>
         </div>
 
         <div class="mapa-marc">
-            <svg class="mapa" viewBox="110 140 720 590" role="group" aria-label="Mapa d'Europa amb els expedients del joc">
+            <svg class="mapa" viewBox="110 140 720 590" role="group" aria-label="Mapa d'Europa amb les parades del joc">
                 <rect class="mapa-mar" width="1000" height="760"/>
 
                 @include('partials.mapa-europa')
@@ -78,7 +78,7 @@
                     <g class="segell segell--{{ $joc['estat'] }}" data-pais="{{ $codi }}"
                        transform="translate({{ $x }} {{ $y }})"
                        tabindex="0" role="button"
-                       aria-label="Expedient {{ $joc['numero'] }}: {{ $joc['nom'] }} ({{ $joc['estat'] }})">
+                       aria-label="Parada {{ $joc['numero'] }}: {{ $joc['nom'] }} ({{ $joc['estat'] }})">
                         @if ($joc['estat'] === 'disponible')
                             <circle class="segell-pols" r="30"/>
                         @endif
@@ -99,20 +99,20 @@
         </div>
     </section>
 
-    {{-- ===================== EXPEDIENTS ===================== --}}
+    {{-- ===================== PARADES ===================== --}}
     <aside class="expedients">
         @if ($jocActual)
             <div class="continua">
                 <div class="eyebrow">On ho vas deixar</div>
-                <h2>Expedient {{ $jocActual['numero'] }} · {{ $jocActual['nom'] }}</h2>
+                <h2>Parada {{ $jocActual['numero'] }} · {{ $jocActual['nom'] }}</h2>
                 <a class="btn" href="{{ route('joc.show', $jocs->search($jocActual)) }}">
-                    {{ $completats === 0 ? 'Obre el primer expedient' : 'Continua la investigació' }}
+                    {{ $completats === 0 ? 'Comença el viatge' : 'Continua el viatge' }}
                 </a>
             </div>
         @else
             <div class="continua continua--fet">
-                <div class="eyebrow">Investigació completa</div>
-                <h2>Has resolt tots els expedients</h2>
+                <div class="eyebrow">Viatge completat</div>
+                <h2>Has completat totes les parades</h2>
                 <p>Pots tornar a jugar a qualsevol per millorar la teva puntuació.</p>
             </div>
         @endif
@@ -121,11 +121,11 @@
             @foreach ($jocs as $codi => $joc)
                 <li class="expedient expedient--{{ $joc['estat'] }}" id="expedient-{{ $codi }}" data-pais="{{ $codi }}">
                     <div class="expedient-cap">
-                        <span class="expedient-num">Expedient {{ ['I', 'II', 'III', 'IV', 'V'][$joc['numero'] - 1] ?? $joc['numero'] }}</span>
+                        <span class="expedient-num">Parada {{ ['I', 'II', 'III', 'IV', 'V'][$joc['numero'] - 1] ?? $joc['numero'] }}</span>
                         <span class="etiqueta etiqueta--{{ $joc['estat'] }}">
                             @switch($joc['estat'])
-                                @case('completat') Resolt @break
-                                @case('disponible') Obert @break
+                                @case('completat') Completada @break
+                                @case('disponible') Oberta @break
                                 @default Amb candau
                             @endswitch
                         </span>
@@ -143,7 +143,7 @@
 
                     @if ($joc['estat'] === 'bloquejat')
                         <span class="btn btn--bloquejat" aria-disabled="true">
-                            Resol l'expedient anterior
+                            Completa la parada anterior
                         </span>
                     @else
                         <a class="btn {{ $joc['estat'] === 'completat' ? 'btn--secundari' : '' }}"
@@ -159,7 +159,7 @@
 </main>
 
 <script>
-    // En clicar un país (o el seu segell), es destaca el seu expedient a la llista.
+    // En clicar un país (o el seu segell), es destaca la seva parada a la llista.
     document.querySelectorAll('.mapa [data-pais]').forEach((el) => {
         const seleccionar = () => {
             const codi = el.dataset.pais;
