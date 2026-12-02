@@ -10,7 +10,7 @@ return [
         'descripcio' => 'Com Mussolini va arribar al poder i va convertir Itàlia en la primera dictadura feixista.',
         'nivells' => [
             1 => 'Viatge en el temps',
-            2 => 'El règim de Mussolini',
+            2 => 'El rebost italià',
             3 => 'La guerra i la caiguda',
         ],
         'marcador' => [600, 470],

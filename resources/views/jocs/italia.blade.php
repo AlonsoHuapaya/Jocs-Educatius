@@ -37,10 +37,10 @@
         </div>
     </template>
 
-    {{-- Nivell 2: carpetes de l'arxiu on es classifiquen les mesures --}}
+    {{-- Nivell 2: caixes del rebost on es classifiquen els aliments --}}
     <template id="plantilla-classificacio">
         <div class="tauler">
-            <div class="linia-safata" tabindex="0" aria-label="Mesures per classificar"></div>
+            <div class="linia-safata" tabindex="0" aria-label="Aliments per classificar"></div>
             <div class="carpetes"></div>
         </div>
     </template>

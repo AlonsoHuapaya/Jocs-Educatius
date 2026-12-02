@@ -1,5 +1,5 @@
 /* Arxiu Històric · Itàlia (1918 – 1945)
-   N1 ordenar fets de la història d'Itàlia · N2 classificar mesures en carpetes · N3 unir causes i conseqüències.
+   N1 ordenar fets de la història d'Itàlia · N2 classificar aliments en caixes · N3 unir causes i conseqüències.
    L'HTML és a les <template> de jocs/italia.blade.php i l'aspecte a joc.css. */
 
 /* ---------- Utilitats ---------- */
@@ -138,22 +138,22 @@ function formatarAny(any) {
     return any < 1000 ? `${any} dC` : String(any);
 }
 
-// Nivell 2
+// Nivell 2: l'etiqueta de cada fitxa és el nom en italià
 const CARPETES = [
-    { id: 'control', nom: 'Control polític', descripcio: 'Com elimina l\'oposició' },
-    { id: 'propaganda', nom: 'Propaganda', descripcio: 'Com convenç la població' },
-    { id: 'societat', nom: 'Societat i economia', descripcio: 'Com organitza la vida diària' },
+    { id: 'seca', nom: 'Pasta seca', descripcio: 'Farina i aigua, assecada per guardar-la molt temps' },
+    { id: 'farcida', nom: 'Pasta farcida', descripcio: 'Amaga carn, formatge o verdura a dins' },
+    { id: 'altres', nom: 'Altres aliments', descripcio: 'Productes típics d\'Itàlia que no són pasta' },
 ];
 
-const MESURES = [
-    { id: 'lleis', carpeta: 'control', etiqueta: '1926', titol: 'Lleis feixistíssimes: el PNF passa a ser el partit únic' },
-    { id: 'tribunal', carpeta: 'control', etiqueta: '1926', titol: 'Un tribunal especial jutja i empresona els opositors' },
-    { id: 'ovra', carpeta: 'control', etiqueta: '1927', titol: 'L\'OVRA, la policia política secreta, vigila la població' },
-    { id: 'duce', carpeta: 'propaganda', etiqueta: 'ANYS 30', titol: 'Culte al Duce: «Mussolini sempre té raó»' },
-    { id: 'luce', carpeta: 'propaganda', etiqueta: '1926', titol: 'Els noticiaris del règim són obligatoris a tots els cinemes' },
-    { id: 'gra', carpeta: 'societat', etiqueta: '1925', titol: 'Batalla del gra: tot el blat s\'ha de produir a Itàlia' },
-    { id: 'balilla', carpeta: 'societat', etiqueta: '1926', titol: 'L\'Opera Balilla enquadra els nens i els joves' },
-    { id: 'latera', carpeta: 'societat', etiqueta: '1929', titol: 'Pactes del Laterà: acord amb l\'Església catòlica' },
+const ALIMENTS = [
+    { id: 'espaguetis', carpeta: 'seca', etiqueta: 'SPAGHETTI', titol: 'Espaguetis: fils de pasta llargs i prims' },
+    { id: 'penne', carpeta: 'seca', etiqueta: 'PENNE', titol: 'Penne: tubs curts tallats en diagonal' },
+    { id: 'fusilli', carpeta: 'seca', etiqueta: 'FUSILLI', titol: 'Fusilli: pasta en forma d\'espiral' },
+    { id: 'raviolis', carpeta: 'farcida', etiqueta: 'RAVIOLI', titol: 'Raviolis: quadradets de pasta amb carn o formatge a dins' },
+    { id: 'tortellini', carpeta: 'farcida', etiqueta: 'TORTELLINI', titol: 'Tortel·linis: anelles de pasta farcides, típiques de Bolonya' },
+    { id: 'prosciutto', carpeta: 'altres', etiqueta: 'PROSCIUTTO', titol: 'Pernil curat, el més famós és el de Parma' },
+    { id: 'mozzarella', carpeta: 'altres', etiqueta: 'MOZZARELLA', titol: 'Mozzarella: formatge blanc i tou, el de la pizza' },
+    { id: 'parmesa', carpeta: 'altres', etiqueta: 'PARMIGIANO', titol: 'Parmesà: formatge dur que es ratlla sobre la pasta' },
 ];
 
 // Nivell 3: el número de cada parella és l'ordre en què van passar
@@ -257,42 +257,42 @@ const NIVELLS = [
     },
 
     {
-        titol: 'El règim de Mussolini',
-        instruccio: 'Arxiva cada mesura a la seva carpeta: arrossega-la (o fes clic a la mesura i després a la carpeta).',
-        nuria: 'Mussolini ja governa, però encara hi ha oposició. Com construeix el seu règim? Arxiva cada mesura on toca.',
+        titol: 'El rebost italià',
+        instruccio: 'Posa cada aliment a la seva caixa: arrossega\'l (o fes clic a l\'aliment i després a la caixa).',
+        nuria: 'Al rebost hi ha de tot barrejat! Classifica cada aliment: pasta seca, pasta farcida o altres aliments.',
         pistes: [
-            'El control polític elimina l\'oposició: partits, policia i tribunals.',
-            'La propaganda vol convèncer: el cinema, les consignes i el culte al líder.',
-            'El Laterà va ser un acord amb el Papa, i la Balilla organitzava els joves fora de l\'escola.',
+            'La pasta seca no porta res a dins: són fils, tubs o espirals.',
+            'Si la pasta amaga carn, formatge o verdura a dins, és pasta farcida.',
+            'El pernil i els formatges no són pasta: van a «Altres aliments».',
         ],
-        reptes: MESURES.length,
+        reptes: ALIMENTS.length,
 
         preparar(zona, motor) {
             const arrel = clonar('plantilla-classificacio');
             const carpetes = arrel.querySelector('.carpetes');
-            let arxivades = 0;
+            let classificats = 0;
 
             const tauler = new Tauler(arrel, (fitxa, carpeta) => {
-                const mesura = MESURES.find(({ id }) => id === fitxa.dataset.id);
+                const aliment = ALIMENTS.find(({ id }) => id === fitxa.dataset.id);
 
-                if (mesura.carpeta !== carpeta.dataset.carpeta) {
+                if (aliment.carpeta !== carpeta.dataset.carpeta) {
                     tauler.tornarASafata(fitxa);
-                    fallar(motor, carpeta, 'carpeta--error', `Aquesta mesura no va a «${carpeta.dataset.nom}». Torna-ho a provar.`);
+                    fallar(motor, carpeta, 'carpeta--error', `Aquest aliment no va a «${carpeta.dataset.nom}». Torna-ho a provar.`);
                     return;
                 }
 
-                // Encert: la fitxa es converteix en una tira dins de la carpeta
+                // Encert: la fitxa es converteix en una tira dins de la caixa
                 const tira = clonar('plantilla-tira');
-                tira.textContent = mesura.titol;
-                tira.title = mesura.titol;
+                tira.textContent = aliment.titol;
+                tira.title = aliment.titol;
                 carpeta.querySelector('.carpeta-contingut').appendChild(tira);
                 fitxa.remove();
-                arxivades++;
+                classificats++;
 
                 motor.encert();
                 motor.diuNuria(`Correcte: ${carpeta.dataset.nom}.`);
-                if (arxivades === MESURES.length) {
-                    motor.diuNuria('Control, propaganda i organització de la vida diària: així es construeix un règim totalitari.');
+                if (classificats === ALIMENTS.length) {
+                    motor.diuNuria('Rebost endreçat! Ja saps distingir la pasta seca, la pasta farcida i altres tresors de la cuina italiana.');
                 }
                 motor.repteSuperat();
             });
@@ -301,14 +301,14 @@ const NIVELLS = [
                 const carpeta = omplir(clonar('plantilla-carpeta'), { '.carpeta-nom': nom, '.carpeta-descripcio': descripcio });
                 carpeta.dataset.carpeta = id;
                 carpeta.dataset.nom = nom;
-                carpeta.setAttribute('aria-label', `Carpeta ${nom}`);
+                carpeta.setAttribute('aria-label', `Caixa ${nom}`);
                 tauler.afegirCasella(carpeta);
                 carpetes.appendChild(carpeta);
             });
 
-            barrejar(MESURES).forEach(({ id, etiqueta, titol }) => {
+            barrejar(ALIMENTS).forEach(({ id, etiqueta, titol }) => {
                 const fitxa = omplir(clonar('plantilla-fitxa'), { '.fitxa-etiqueta': etiqueta, '.fitxa-titol': titol });
-                fitxa.id = `mesura-${id}`;
+                fitxa.id = `aliment-${id}`;
                 fitxa.dataset.id = id;
                 tauler.afegirFitxa(fitxa);
             });
