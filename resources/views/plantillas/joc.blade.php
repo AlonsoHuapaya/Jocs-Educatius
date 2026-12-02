@@ -1,7 +1,7 @@
 @php
-    // Números romans per als expedients i el total de nivells del joc
+    // Número romà de la parada (cada país és una parada del viatge)
     $romans = ['I', 'II', 'III', 'IV', 'V'];
-    $numeroExpedient = $romans[$joc['numero'] - 1] ?? $joc['numero'];
+    $numeroParada = $romans[$joc['numero'] - 1] ?? $joc['numero'];
 @endphp
 <!DOCTYPE html>
 <html lang="ca">
@@ -31,18 +31,18 @@
 
         {{-- ===================== CAPÇALERA ===================== --}}
         <header class="joc-capcalera">
-            <a class="logo" href="{{ route('inici') }}" aria-label="Arxiu Històric: torna al mapa">ARXIU <span>HISTÒRIC</span></a>
+            <a class="logo" href="{{ route('inici') }}" aria-label="Jocs per aprendre: torna al mapa">JOCS <span>PER APRENDRE</span></a>
 
             <div class="joc-expedient">
                 <p class="joc-pais">
                     <span class="bandera" role="img" aria-label="Bandera de {{ $joc['nom'] }}"><i></i><i></i><i></i></span>
                     <span class="joc-pais-nom">{{ $joc['nom'] }}</span>
-                    <span class="joc-pais-num">EXPEDIENT {{ $numeroExpedient }}</span>
+                    <span class="joc-pais-num">PARADA {{ $numeroParada }}</span>
                 </p>
 
                 <span class="separador" aria-hidden="true"></span>
 
-                <ol class="indicador-nivells" aria-label="Nivells de l'expedient">
+                <ol class="indicador-nivells" aria-label="Nivells de la parada">
                     @foreach ($joc['nivells'] as $numero => $nomNivell)
                         @if (! $loop->first)
                             <li class="indicador-linia" aria-hidden="true"></li>

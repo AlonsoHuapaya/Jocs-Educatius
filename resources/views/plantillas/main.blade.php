@@ -19,13 +19,13 @@
             <section class="history-panel">
 
                 <div class="logo">
-                    ARXIU <span>HISTÒRIC</span>
+                    JOCS <span>PER APRENDRE</span>
                 </div>
 
                 <div class="history-content">
 
                     <div class="eyebrow">
-                        Història · Memòria · Investigació
+                        Esport · Ciència · Gastronomia
                     </div>
 
                     <h1>
@@ -38,22 +38,15 @@
 
                 </div>
 
+                {{-- Les parades del viatge surten de config/jocs.php, en l'ordre en què es desbloquegen --}}
                 <div class="timeline">
 
-                    <div class="timeline-item">
-                        <small>1922</small>
-                        <span>Itàlia feixista</span>
-                    </div>
-
-                    <div class="timeline-item">
-                        <small>1936</small>
-                        <span>Guerra Civil Espanyola</span>
-                    </div>
-
-                    <div class="timeline-item">
-                        <small>1939</small>
-                        <span>Segona Guerra Mundial</span>
-                    </div>
+                    @foreach (config('jocs') as $joc)
+                        <div class="timeline-item">
+                            <small>Parada {{ ['I', 'II', 'III', 'IV', 'V'][$joc['numero'] - 1] ?? $joc['numero'] }}</small>
+                            <span>{{ $joc['nom'] }}</span>
+                        </div>
+                    @endforeach
 
                 </div>
 
