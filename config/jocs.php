@@ -11,7 +11,7 @@ return [
         'nivells' => [
             1 => 'Viatge en el temps',
             2 => 'El rebost italià',
-            3 => 'La guerra i la caiguda',
+            3 => 'Llegendes del futbol',
         ],
         'marcador' => [600, 470],
     ],

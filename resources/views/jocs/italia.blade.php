@@ -57,15 +57,15 @@
         <span class="tira"></span>
     </template>
 
-    {{-- Nivell 3: dues columnes per unir causes i conseqüències --}}
+    {{-- Nivell 3: dues columnes per unir cada jugador amb el seu equip --}}
     <template id="plantilla-parelles">
         <div class="parelles">
             <div class="parelles-columna">
-                <p class="parelles-titol">CAUSES</p>
+                <p class="parelles-titol">JUGADORS</p>
                 <div class="parelles-llista" data-tipus="causa"></div>
             </div>
             <div class="parelles-columna">
-                <p class="parelles-titol">CONSEQÜÈNCIES</p>
+                <p class="parelles-titol">EQUIPS</p>
                 <div class="parelles-llista" data-tipus="consequencia"></div>
             </div>
         </div>

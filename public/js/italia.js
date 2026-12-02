@@ -1,5 +1,5 @@
-/* Arxiu Històric · Itàlia (1918 – 1945)
-   N1 ordenar fets de la història d'Itàlia · N2 classificar aliments en caixes · N3 unir causes i conseqüències.
+/* Jocs per aprendre · Itàlia
+   N1 ordenar fets de la història d'Itàlia · N2 classificar aliments en caixes · N3 unir cada jugador amb el seu equip.
    L'HTML és a les <template> de jocs/italia.blade.php i l'aspecte a joc.css. */
 
 /* ---------- Utilitats ---------- */
@@ -156,13 +156,13 @@ const ALIMENTS = [
     { id: 'parmesa', carpeta: 'altres', nom: 'Parmesà' },
 ];
 
-// Nivell 3: el número de cada parella és l'ordre en què van passar
+// Nivell 3: cada llegenda del futbol italià amb el seu equip. En unir-los, tots dos mostren el número de la parella
 const PARELLES = [
-    { id: 'etiopia', any: 1935, causa: 'Itàlia envaeix Etiòpia', consequencia: 'La Societat de Nacions la sanciona i Mussolini s\'acosta a Hitler' },
-    { id: 'acer', any: 1939, causa: 'Mussolini signa el Pacte d\'Acer amb Hitler', consequencia: 'El 1940 Itàlia entra a la guerra al costat d\'Alemanya' },
-    { id: 'sicilia', any: 1943, causa: 'Els aliats desembarquen a Sicília', consequencia: 'El Gran Consell feixista destitueix Mussolini' },
-    { id: 'rescat', any: 1943, causa: 'Paracaigudistes alemanys alliberen Mussolini', consequencia: 'Mussolini crea la República de Salò al nord d\'Itàlia' },
-    { id: 'final', any: 1945, causa: 'Els aliats i els partisans alliberen el nord', consequencia: 'Mussolini és capturat mentre fugia i és executat' },
+    { id: 'juventus', jugador: 'Alessandro Del Piero', equip: 'Juventus' },
+    { id: 'inter', jugador: 'Javier Zanetti', equip: 'Inter de Milà' },
+    { id: 'milan', jugador: 'Paolo Maldini', equip: 'Milan' },
+    { id: 'napols', jugador: 'Diego Armando Maradona', equip: 'Nàpols' },
+    { id: 'roma', jugador: 'Francesco Totti', equip: 'Roma' },
 ];
 
 /* ---------- Nivells ---------- */
@@ -318,11 +318,11 @@ const NIVELLS = [
     },
 
     {
-        titol: 'La guerra i la caiguda',
-        instruccio: 'Uneix cada causa amb la seva conseqüència: fes clic a la causa i després a la conseqüència (o arrossega-la a sobre).',
-        nuria: 'L\'aliança amb Hitler porta Itàlia a la guerra. Uneix cada causa amb la seva conseqüència abans que s\'acabi el temps.',
+        titol: 'Llegendes del futbol',
+        instruccio: 'Uneix cada jugador amb el seu equip: fes clic al jugador i després a l\'equip (o arrossega\'l a sobre).',
+        nuria: 'Itàlia és terra de grans futbolistes! Uneix cada llegenda amb el seu equip abans que s\'acabi el temps.',
         pistes: [
-            'Primer ve l\'expansió a l\'Àfrica, després l\'aliança amb Hitler i, el 1943, tot s\'enfonsa.',
+            'Maradona va fer guanyar la primera lliga de la història al Nàpols, i Totti era el capità de l\'equip de la seva ciutat.',
         ],
         reptes: PARELLES.length,
 
@@ -345,7 +345,7 @@ const NIVELLS = [
                     return;
                 }
                 if (causa.dataset.id !== consequencia.dataset.id) {
-                    fallar(motor, consequencia, 'parella--error', 'Aquesta no n\'és la conseqüència. Pensa què va passar just després.');
+                    fallar(motor, consequencia, 'parella--error', 'Aquest no és el seu equip. Torna-ho a provar.');
                     return;
                 }
 
@@ -360,29 +360,29 @@ const NIVELLS = [
                 unides++;
 
                 motor.encert();
-                motor.diuNuria(`Correcte! ${consequencia.querySelector('.parella-text').textContent}.`);
+                motor.diuNuria(`Correcte! ${causa.querySelector('.parella-text').textContent} – ${consequencia.querySelector('.parella-text').textContent}.`);
                 if (unides === PARELLES.length) {
-                    motor.diuNuria('La Marxa sobre Roma va inspirar Hitler: el 1923 va intentar el seu propi cop a Munic. Obrim l\'expedient d\'Alemanya.');
+                    motor.diuNuria('Golàs! Ja coneixes cinc llegendes del futbol italià. La pròxima parada és Alemanya.');
                 }
                 motor.repteSuperat();
             };
 
-            barrejar(PARELLES).forEach(({ id, any, causa }) => {
-                const boto = omplir(clonar('plantilla-parella'), { '.fitxa-etiqueta': any, '.parella-text': causa });
+            barrejar(PARELLES).forEach(({ id, jugador }) => {
+                const boto = omplir(clonar('plantilla-parella'), { '.fitxa-etiqueta': 'JUGADOR', '.parella-text': jugador });
                 boto.id = `causa-${id}`;
                 boto.dataset.id = id;
                 ferArrossegable(boto);
                 causes.appendChild(boto);
             });
 
-            barrejar(PARELLES).forEach(({ id, consequencia }) => {
-                const boto = omplir(clonar('plantilla-parella'), { '.fitxa-etiqueta': 'CONSEQÜÈNCIA', '.parella-text': consequencia });
+            barrejar(PARELLES).forEach(({ id, equip }) => {
+                const boto = omplir(clonar('plantilla-parella'), { '.fitxa-etiqueta': 'EQUIP', '.parella-text': equip });
                 boto.dataset.id = id;
                 ferCasella(boto, (causa) => unir(causa, boto));
                 consequencies.appendChild(boto);
             });
 
-            // Delegació: un sol listener per a totes les causes i conseqüències
+            // Delegació: un sol listener per a tots els jugadors i equips
             arrel.addEventListener('click', (e) => {
                 const parella = e.target.closest('.parella');
                 if (!parella || parella.disabled) {
@@ -393,7 +393,7 @@ const NIVELLS = [
                 } else if (seleccionada) {
                     unir(seleccionada, parella);
                 } else {
-                    motor.diuNuria('Primer tria una causa de la columna de l\'esquerra.');
+                    motor.diuNuria('Primer tria un jugador de la columna de l\'esquerra.');
                 }
             });
 
