@@ -1,0 +1,208 @@
+/* =========================================================
+   VISTA "MÈTRIQUES" (metriques.blade.php)
+   Fa servir les variables de styles.css (--fons, --or...)
+   ========================================================= */
+
+.metriques {
+    max-width: 1400px;
+    margin: 0 auto;
+    padding: 32px 40px 60px;
+}
+
+.metriques-cap h1 {
+    font-family: var(--serif);
+    font-size: 44px;
+    font-weight: 600;
+    margin-bottom: 24px;
+}
+
+/* ---------- Estat de càrrega ---------- */
+
+.estat {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    padding: 18px 22px;
+    border: 1px solid var(--vora);
+    background: var(--fons-targeta);
+    color: var(--text-suau);
+    font-size: 14px;
+}
+
+.estat-punt {
+    width: 10px;
+    height: 10px;
+    border-radius: 50%;
+    background: var(--or);
+    animation: parpelleig 1s ease-in-out infinite alternate;
+}
+
+.estat[hidden] {
+    display: none;
+}
+
+.estat--error {
+    border-color: #a8665a;
+    color: var(--text);
+}
+
+.estat--error .estat-punt {
+    background: #a8665a;
+    animation: none;
+}
+
+@keyframes parpelleig {
+    to { opacity: 0.2; }
+}
+
+/* ---------- Blocs ---------- */
+
+.bloc {
+    margin-bottom: 40px;
+}
+
+.bloc h2 {
+    font-family: var(--serif);
+    font-size: 26px;
+    font-weight: 600;
+    padding-bottom: 10px;
+    margin-bottom: 18px;
+    border-bottom: 1px solid var(--vora-suau);
+}
+
+.bloc h2.subtitol {
+    font-size: 20px;
+    margin-top: 28px;
+}
+
+.bloc h3 {
+    font-size: 12px;
+    letter-spacing: 2px;
+    text-transform: uppercase;
+    color: var(--text-suau);
+    font-weight: 500;
+    margin: 22px 0 10px;
+}
+
+.nota {
+    color: var(--text-suau);
+    font-size: 13px;
+    margin-bottom: 16px;
+}
+
+/* ---------- Indicadors ---------- */
+
+.indicadors {
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(170px, 1fr));
+    gap: 12px;
+}
+
+.indicador {
+    display: flex;
+    flex-direction: column;
+    gap: 4px;
+    padding: 16px 18px;
+    border: 1px solid var(--vora-suau);
+    background: var(--fons-targeta);
+}
+
+.indicador strong {
+    font-family: var(--serif);
+    font-size: 32px;
+    font-weight: 600;
+    color: var(--text);
+    line-height: 1;
+}
+
+.indicador span {
+    font-size: 13px;
+    color: var(--text);
+}
+
+.indicador small {
+    font-size: 11px;
+    color: var(--text-suau);
+    font-family: ui-monospace, monospace;
+}
+
+.indicadors--petits .indicador strong {
+    font-size: 24px;
+}
+
+/* ---------- Taules ---------- */
+
+.taula {
+    width: 100%;
+    border-collapse: collapse;
+    font-size: 13px;
+}
+
+.taula th,
+.taula td {
+    padding: 8px 12px;
+    text-align: left;
+    border-bottom: 1px solid var(--vora-suau);
+}
+
+.taula th {
+    color: var(--text-suau);
+    font-weight: 500;
+    font-size: 11px;
+    letter-spacing: 1px;
+    text-transform: uppercase;
+}
+
+.taula td:first-child {
+    font-family: ui-monospace, monospace;
+    color: var(--or-clar);
+}
+
+.taula-scroll {
+    overflow-x: auto;
+}
+
+.dues-columnes {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr) minmax(0, 1.4fr);
+    gap: 32px;
+}
+
+/* ---------- Gràfics ---------- */
+
+.grafics {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 16px;
+}
+
+.grafics--una {
+    grid-template-columns: minmax(0, 1fr);
+}
+
+/* Figura que ocupa tota la fila (l'arbre de decisió) */
+.grafics .figura-ampla {
+    grid-column: 1 / -1;
+}
+
+.grafics figure {
+    padding: 12px;
+    border: 1px solid var(--vora-suau);
+    background: #000;   /* mateix fons que els gràfics (estil dark_background) */
+}
+
+.grafics img {
+    display: block;
+    width: 100%;
+    height: auto;
+}
+
+@media (max-width: 900px) {
+    .metriques { padding: 24px 18px 40px; }
+    .grafics,
+    .dues-columnes { grid-template-columns: minmax(0, 1fr); }
+}
+
+.indicadors + .grafics {
+    margin-top: 16px;
+}
