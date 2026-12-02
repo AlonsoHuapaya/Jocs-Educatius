@@ -19,13 +19,13 @@
             <section class="history-panel">
 
                 <div class="logo">
-                    ARXIU <span>HISTÒRIC</span>
+                    ARXIUS <span>HISTÒRICS</span>
                 </div>
 
                 <div class="history-content">
 
                     <div class="eyebrow">
-                        Història · Memòria · Investigació
+                        Història · Memòria · Cultura
                     </div>
 
                     <h1>
@@ -41,18 +41,18 @@
                 <div class="timeline">
 
                     <div class="timeline-item">
-                        <small>1922</small>
-                        <span>Itàlia feixista</span>
+                        <small>GASTRONOMIA</small>
+                        <span>Itàlia</span>
                     </div>
 
                     <div class="timeline-item">
-                        <small>1936</small>
-                        <span>Guerra Civil Espanyola</span>
+                        <small>FUTBOL</small>
+                        <span>Espanya</span>
                     </div>
 
                     <div class="timeline-item">
-                        <small>1939</small>
-                        <span>Segona Guerra Mundial</span>
+                        <small>INVENTS I CIÈNCIA</small>
+                        <span>Alemanya</span>
                     </div>
 
                 </div>

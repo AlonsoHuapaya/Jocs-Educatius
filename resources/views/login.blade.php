@@ -7,14 +7,12 @@
 @section('history-title')
     Cada Joc<br>
     amaga una<br>
-    <span>història.</span>
+    <span>història</span>
 @endsection
 
 @section('history-text')
-    Torna a explorar els moments que van transformar
-    el segle XX. Descobreix documents, personatges
-    i esdeveniments que van marcar la història
-    contemporània.
+    Anem a explorar els moments que composen a diferents paisos d'Europa. 
+    Descobreix sobre l'esport, la gastronomía i els avenços en la ciencia.
 @endsection
 
 @section('content')
@@ -29,8 +27,7 @@
             <h2>Benvingut de nou</h2>
 
             <p class="subtitle">
-                Inicia sessió per continuar explorant
-                el nostre arxiu històric.
+                Inicia sessió per continuar explorant.
             </p>
 
             {{-- Errors de validació --}}
