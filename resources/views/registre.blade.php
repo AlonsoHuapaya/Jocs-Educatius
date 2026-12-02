@@ -4,19 +4,6 @@
     Registre | Jocs per aprendre
 @endsection
 
-@section('history-title')
-    Aprendre<br>
-    també és<br>
-    <span>jugar.</span>
-@endsection
-
-@section('history-text')
-    De l'esport als grans invents, passant pels plats
-    més famosos: a cada país t'esperen tres reptes
-    diferents. Crea el teu compte i comença el viatge
-    per Europa.
-@endsection
-
 @section('content')
     <section class="register-panel">
 

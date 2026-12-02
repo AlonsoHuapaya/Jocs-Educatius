@@ -4,19 +4,6 @@
     Inicia sessió | Jocs per aprendre
 @endsection
 
-@section('history-title')
-    Tres països,<br>
-    nou reptes,<br>
-    <span>un viatge.</span>
-@endsection
-
-@section('history-text')
-    Viatja per Itàlia, Alemanya i Espanya i posa a prova
-    el que saps d'esport, ciència i gastronomia.
-    Supera els reptes de cada país per desbloquejar
-    la parada següent.
-@endsection
-
 @section('content')
     <section class="login-panel">
 

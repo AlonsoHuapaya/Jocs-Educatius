@@ -16,6 +16,7 @@
     <body>
         <div class="container">
 
+            {{-- Panell esquerre: és igual a totes les pàgines que fan servir aquesta plantilla --}}
             <section class="history-panel">
 
                 <div class="logo">
@@ -29,11 +30,16 @@
                     </div>
 
                     <h1>
-                        @yield('history-title')
+                        Tres països,<br>
+                        nou reptes,<br>
+                        <span>un viatge.</span>
                     </h1>
 
                     <p>
-                        @yield('history-text')
+                        Viatja per Itàlia, Alemanya i Espanya i posa a prova
+                        el que saps d'esport, ciència i gastronomia.
+                        Supera els reptes de cada país per desbloquejar
+                        la parada següent.
                     </p>
 
                 </div>
@@ -52,6 +58,7 @@
 
             </section>
 
+            {{-- Panell dret: cada pàgina hi posa el seu contingut (login, registre…) --}}
             @yield('content')
 
         </div>
