@@ -1,5 +1,5 @@
 /* Arxiu Històric · Itàlia (1918 – 1945)
-   N1 ordenar fets · N2 classificar mesures en carpetes · N3 unir causes i conseqüències.
+   N1 ordenar fets de la història d'Itàlia · N2 classificar mesures en carpetes · N3 unir causes i conseqüències.
    L'HTML és a les <template> de jocs/italia.blade.php i l'aspecte a joc.css. */
 
 /* ---------- Utilitats ---------- */
@@ -115,14 +115,28 @@ class Tauler {
 
 const ORDINALS = ['1r', '2n', '3r', '4t', '5è'];
 
-// Nivell 1: en ordre cronològic (el joc els barreja)
-const FETS_ASCENS = [
-    { id: 'guerra', any: 1918, titol: 'Acaba la Gran Guerra: Itàlia guanya, però queda arruïnada i decebuda' },
-    { id: 'fasci', any: 1919, titol: 'Mussolini funda els Fasci di Combattimento a Milà' },
-    { id: 'fabriques', any: 1920, titol: 'Bienni roig: els obrers ocupen les fàbriques del nord' },
-    { id: 'partit', any: 1921, titol: 'Els Fasci es converteixen en el Partit Nacional Feixista' },
-    { id: 'marxa', any: 1922, titol: 'Marxa sobre Roma: el rei nomena Mussolini cap del govern' },
+// Nivell 1: fets de la història d'Itàlia. Els anys abans de Crist van en negatiu
+const FETS_HISTORIA = [
+    { id: 'roma', any: -753, titol: 'Segons la llegenda, els germans Ròmul i Rem funden la ciutat de Roma' },
+    { id: 'pompeia', any: 79, titol: 'El volcà Vesuvi entra en erupció i la cendra cobreix la ciutat de Pompeia' },
+    { id: 'gioconda', any: 1503, titol: 'Leonardo da Vinci comença a pintar la Gioconda' },
+    { id: 'galileu', any: 1610, titol: 'Galileu Galilei descobreix les llunes de Júpiter amb el seu telescopi' },
+    { id: 'unificacio', any: 1861, titol: 'Neix el Regne d\'Itàlia: tots els territoris s\'uneixen en un sol país' },
 ];
+
+// L'ordre correcte surt dels anys, no de l'ordre en què s'escriuen els fets a la llista
+const ORDRE_HISTORIA = [...FETS_HISTORIA].sort((a, b) => a.any - b.any);
+
+/**
+ * Any per mostrar: aC abans de Crist, dC fins a l'any 1000 i la xifra sola a partir d'aquí
+ * @param {number} any
+ */
+function formatarAny(any) {
+    if (any < 0) {
+        return `${-any} aC`;
+    }
+    return any < 1000 ? `${any} dC` : String(any);
+}
 
 // Nivell 2
 const CARPETES = [
@@ -155,15 +169,15 @@ const PARELLES = [
 
 const NIVELLS = [
     {
-        titol: 'La marxa sobre Roma',
+        titol: 'Viatge en el temps',
         instruccio: 'Ordena els fets del primer a l\'últim: arrossega cada fet a la seva posició (o fes clic al fet i després a la casella) i prem «Comprova».',
-        nuria: '1918: Itàlia ha guanyat la guerra, però el país està arruïnat i dividit. Com hi arriba Mussolini, al poder?',
+        nuria: 'Itàlia té gairebé tres mil anys d\'història. Ordena aquests moments del més antic al més recent!',
         pistes: [
-            'Tot comença quan s\'acaba la Primera Guerra Mundial.',
-            'Mussolini va fundar els Fasci abans que els obrers ocupessin les fàbriques.',
-            'La Marxa sobre Roma és l\'últim pas: després, Mussolini ja governa.',
+            'Tot comença amb una llegenda: dos germans que, de petits, va cuidar una lloba.',
+            'Quan el Vesuvi va entrar en erupció, Roma ja era un gran imperi.',
+            'Leonardo va néixer més de cent anys abans que Galileu, i Itàlia no va ser un sol país fins al segle XIX.',
         ],
-        reptes: FETS_ASCENS.length,
+        reptes: FETS_HISTORIA.length,
 
         preparar(zona) {
             const arrel = clonar('plantilla-ordre');
@@ -181,7 +195,7 @@ const NIVELLS = [
                 casella.classList.remove('casella--incorrecta');
             });
 
-            FETS_ASCENS.forEach(({ id }, posicio) => {
+            ORDRE_HISTORIA.forEach(({ id }, posicio) => {
                 const punt = clonar('plantilla-posicio');
                 const casella = punt.querySelector('.casella');
                 punt.querySelector('.linia-temps-any').textContent = ORDINALS[posicio];
@@ -191,7 +205,7 @@ const NIVELLS = [
                 linia.appendChild(punt);
             });
 
-            barrejar(FETS_ASCENS).forEach(({ id, titol }) => {
+            barrejar(FETS_HISTORIA).forEach(({ id, titol }) => {
                 const fitxa = omplir(clonar('plantilla-fitxa'), { '.fitxa-etiqueta': 'FET', '.fitxa-titol': titol });
                 fitxa.id = `fet-${id}`;
                 fitxa.dataset.id = id;
@@ -215,9 +229,9 @@ const NIVELLS = [
 
                 if (correcte) {
                     // El fet ben col·locat mostra el seu any a la fitxa i a la línia
-                    const { any } = FETS_ASCENS.find(({ id }) => id === fitxa.dataset.id);
-                    fitxa.querySelector('.fitxa-etiqueta').textContent = any;
-                    casella.previousElementSibling.textContent = any;
+                    const { any } = FETS_HISTORIA.find(({ id }) => id === fitxa.dataset.id);
+                    fitxa.querySelector('.fitxa-etiqueta').textContent = formatarAny(any);
+                    casella.previousElementSibling.textContent = formatarAny(any);
                     this.tauler.fixar(fitxa);
                 } else {
                     this.tauler.tornarASafata(fitxa);
@@ -226,10 +240,10 @@ const NIVELLS = [
             });
 
             const encerts = resultats.filter(Boolean).length;
-            const totsResolts = zona.querySelectorAll('.casella--correcta').length === FETS_ASCENS.length;
+            const totsResolts = zona.querySelectorAll('.casella--correcta').length === FETS_HISTORIA.length;
 
             if (totsResolts) {
-                motor.diuNuria('Amb la Marxa sobre Roma, Mussolini arriba al poder sense guanyar cap elecció.');
+                motor.diuNuria('Molt bé! De la fundació de Roma a la Itàlia unida van passar més de 2.600 anys.');
             }
             for (let i = 0; i < encerts; i++) {
                 motor.encert();

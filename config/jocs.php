@@ -9,7 +9,7 @@ return [
         'titol' => 'El primer feixisme',
         'descripcio' => 'Com Mussolini va arribar al poder i va convertir Itàlia en la primera dictadura feixista.',
         'nivells' => [
-            1 => 'La marxa sobre Roma',
+            1 => 'Viatge en el temps',
             2 => 'El règim de Mussolini',
             3 => 'La guerra i la caiguda',
         ],
