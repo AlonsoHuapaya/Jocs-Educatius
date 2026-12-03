@@ -1,5 +1,5 @@
-/* Arxiu Històric · Alemanya (1919 – 1945)
-   Registre d'entrada (formulari) → N1 línia cronològica de títols mundials · N2 menjars i ciutats · N3 telegrames.
+/* Jocs per aprendre · Alemanya
+   Registre d'entrada (formulari) → N1 línia cronològica de títols mundials · N2 menjars i ciutats · N3 telegrames de vertader o fals.
    L'HTML és a les <template> de jocs/alemanya.blade.php i l'aspecte a joc.css.
    El rècord i el nivell on s'havia quedat el jugador els porta el motor (motor-joc.js). */
 
@@ -185,15 +185,16 @@ const MENJARS = [
     },
 ];
 
+// Nivell 3: fets senzills de la història d'Alemanya (5 vertaders i 3 falsos)
 const TELEGRAMES = [
-    { text: 'La guerra va començar el 1939 amb la invasió alemanya de Polònia.', vertader: true },
-    { text: 'Alemanya i la Unió Soviètica van signar un pacte de no-agressió el 1939.', vertader: true },
-    { text: 'França va resistir la invasió alemanya fins al 1944.', vertader: false },
-    { text: 'L\'Operació Barbarroja va ser la invasió alemanya de la Unió Soviètica.', vertader: true },
-    { text: 'Els Estats Units van entrar a la guerra després de l\'atac a Pearl Harbor.', vertader: true },
-    { text: 'La batalla de Stalingrad va ser una gran victòria alemanya.', vertader: false },
-    { text: 'El desembarcament de Normandia va tenir lloc el juny de 1944.', vertader: true },
-    { text: 'Hitler va ser jutjat i condemnat als judicis de Nuremberg.', vertader: false },
+    { text: 'Gutenberg va inventar la impremta a Alemanya cap a l\'any 1450.', vertader: true },
+    { text: 'Karl Benz, que va construir el primer cotxe de la història, era francès.', vertader: false },
+    { text: 'El músic Ludwig van Beethoven va néixer a Alemanya.', vertader: true },
+    { text: 'Albert Einstein va néixer a Itàlia.', vertader: false },
+    { text: 'El Mur de Berlín va caure l\'any 1989.', vertader: true },
+    { text: 'El Mur de Berlín separava Alemanya de França.', vertader: false },
+    { text: 'L\'any 1990 Alemanya es va tornar a unir en un sol país.', vertader: true },
+    { text: 'Alemanya és un dels països que van fundar la Unió Europea.', vertader: true },
 ];
 
 /** Nom d'agent: comença per lletra i té de 3 a 20 lletres, espais, guions, apòstrofs o punts volats */
@@ -305,10 +306,10 @@ const NIVELLS = [
     },
 
     {
-        titol: 'La Segona Guerra Mundial',
+        titol: 'Història d\'Alemanya',
         instruccio: 'Arrossega cada telegrama a la safata VERTADER o FALS (o fes clic a la safata) abans que s\'acabi el temps.',
-        nuria: 'Han arribat telegrames del front. Alguns diuen mentides: arxiva\'ls bé. Necessites 5 encerts.',
-        pistes: ['França va caure molt ràpid, el juny de 1940.'],
+        nuria: 'Han arribat telegrames sobre la història d\'Alemanya. Alguns diuen mentides: arxiva\'ls bé. Necessites 5 encerts.',
+        pistes: ['El Mur de Berlín dividia la ciutat de Berlín en dues parts: l\'est i l\'oest.'],
         reptes: 5,
 
         preparar(zona, motor) {

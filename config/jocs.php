@@ -26,7 +26,7 @@ return [
         'nivells' => [
             1 => 'Campions del món',
             2 => "Sabors d'Alemanya",
-            3 => 'La Segona Guerra Mundial',
+            3 => "Història d'Alemanya",
         ],
         'marcador' => [583, 271],
     ],

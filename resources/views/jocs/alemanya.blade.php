@@ -126,7 +126,7 @@
     <template id="plantilla-telegrama">
         <div class="telegrama">
             <span class="telegrama-cap">
-                <span>TELEGRAMA · FRONT</span>
+                <span>TELEGRAMA · HISTÒRIA</span>
                 <span class="telegrama-num"></span>
             </span>
             <span class="telegrama-text"></span>
