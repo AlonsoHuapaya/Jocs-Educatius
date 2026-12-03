@@ -38,7 +38,7 @@ return [
         'titol' => 'De la República al franquisme',
         'descripcio' => 'Les esperances de la Segona República, la Guerra Civil i quaranta anys de dictadura.',
         'nivells' => [
-            1 => 'La Segona República',
+            1 => 'Ruta gastronòmica',
             2 => 'La Guerra Civil',
             3 => 'El franquisme',
         ],

@@ -1,5 +1,5 @@
-/* Arxiu Històric · Espanya (1931 – 1975)
-   N1 situar fets al mapa · N2 triar targetes · N3 formulari amb l'any.
+/* Jocs per aprendre · Espanya
+   N1 situar plats típics al mapa · N2 triar targetes · N3 formulari amb l'any.
    L'HTML és a les <template> de jocs/espanya.blade.php i l'aspecte a joc.css. */
 
 /* ---------- Utilitats ---------- */
@@ -67,7 +67,7 @@ class TaulerFitxes {
         const forat = fitxa.closest('[data-forat]');
         this.safata.appendChild(fitxa);
         if (forat) {
-            forat.textContent = 'Deixa-hi un fet';
+            forat.textContent = 'Deixa-hi un plat';
         }
         this.#seleccionar(null);
     }
@@ -116,11 +116,11 @@ class TaulerFitxes {
 /* ---------- Dades ---------- */
 
 // costat: on va la informació respecte del punt (per defecte, a sota)
-const FETS_REPUBLICA = [
-    { id: 'madrid', ciutat: 'MADRID', any: 1931, titol: 'Es proclama la Segona República', costat: 'dreta' },
-    { id: 'barcelona', ciutat: 'BARCELONA', any: 1931, titol: 'Macià proclama la República Catalana', costat: 'amunt' },
-    { id: 'sevilla', ciutat: 'SEVILLA', any: 1932, titol: 'Cop d\'estat del general Sanjurjo', costat: 'amunt' },
-    { id: 'oviedo', ciutat: 'OVIEDO', any: 1934, titol: 'Revolució dels miners d\'Astúries' },
+const PLATS_CIUTATS = [
+    { id: 'madrid', ciutat: 'MADRID', titol: 'Entrepà de calamars arrebossats', costat: 'dreta' },
+    { id: 'barcelona', ciutat: 'BARCELONA', titol: 'Pa amb tomàquet, oli i sal', costat: 'amunt' },
+    { id: 'sevilla', ciutat: 'SEVILLA', titol: 'Ous a la flamenca, amb tomàquet, pernil i pèsols', costat: 'amunt' },
+    { id: 'oviedo', ciutat: 'OVIEDO', titol: 'Cachopo: vedella arrebossada farcida de pernil i formatge' },
 ];
 
 const CONCEPTES_GUERRA = [
@@ -145,15 +145,15 @@ const [INICI, FI] = [1939, 1975];
 
 const NIVELLS = [
     {
-        titol: 'La Segona República',
-        instruccio: 'Situa cada fet a la seva ciutat: arrossega\'l, o fes clic al fet i després a la ciutat. Quan acabis, prem «Comprova».',
-        nuria: 'Abril de 1931: el rei Alfons XIII marxa i neix la República. Però no tot passa a Madrid…',
+        titol: 'Ruta gastronòmica',
+        instruccio: 'Situa cada plat a la seva ciutat: arrossega\'l, o fes clic al plat i després a la ciutat. Quan acabis, prem «Comprova».',
+        nuria: 'Arribem a Espanya! Cada ciutat té el seu plat típic. Saps on es menja cadascun?',
         pistes: [
-            'El govern provisional va proclamar la República a la Puerta del Sol.',
-            'Francesc Macià era el líder d\'Esquerra Republicana de Catalunya.',
-            'La revolució de 1934 la van protagonitzar els miners del nord.',
+            'A Catalunya, el pa amb tomàquet acompanya gairebé tots els àpats.',
+            'El cachopo és un plat d\'Astúries, al nord, i Oviedo n\'és la capital.',
+            'A la Plaza Mayor de Madrid hi ha bars que fan entrepans de calamars des de fa molts anys.',
         ],
-        reptes: FETS_REPUBLICA.length,
+        reptes: PLATS_CIUTATS.length,
 
         preparar(zona) {
             // Tauler nou a cada partida: així el listener delegat no es duplica en reiniciar
@@ -161,7 +161,7 @@ const NIVELLS = [
             zona.appendChild(arrel);
             this.tauler = new TaulerFitxes(arrel);
 
-            FETS_REPUBLICA.forEach(({ id, ciutat, costat }) => {
+            PLATS_CIUTATS.forEach(({ id, ciutat, costat }) => {
                 const agulla = omplir(clonar('plantilla-agulla'), { '.agulla-nom': ciutat });
                 Object.assign(agulla.dataset, { resposta: id, nom: ciutat });
                 agulla.classList.add(`agulla--${id}`, ...(costat ? [`agulla--${costat}`] : []));
@@ -169,8 +169,8 @@ const NIVELLS = [
                 this.tauler.afegirLloc(agulla);
             });
 
-            barrejar(FETS_REPUBLICA).forEach(({ id, any, titol }) => {
-                const fitxa = omplir(clonar('plantilla-fitxa'), { '.fitxa-etiqueta': `${any} · FET`, '.fitxa-titol': titol });
+            barrejar(PLATS_CIUTATS).forEach(({ id, titol }) => {
+                const fitxa = omplir(clonar('plantilla-fitxa'), { '.fitxa-etiqueta': 'PLAT', '.fitxa-titol': titol });
                 fitxa.id = `fet-${id}`;
                 fitxa.dataset.id = id;
                 this.tauler.afegirFitxa(fitxa);
@@ -180,7 +180,7 @@ const NIVELLS = [
         comprovar(zona, motor) {
             const resultats = this.tauler.comprovar();
             if (!resultats) {
-                motor.diuNuria('Primer situa un fet a cada ciutat del mapa.');
+                motor.diuNuria('Primer situa un plat a cada ciutat del mapa.');
                 return;
             }
             const encerts = resultats.filter(({ correcte }) => correcte);
