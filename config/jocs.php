@@ -25,7 +25,7 @@ return [
         'descripcio' => 'Com una democràcia en crisi va acabar en un estat totalitari i en guerra.',
         'nivells' => [
             1 => 'Campions del món',
-            2 => "L'ascens del nazisme",
+            2 => "Sabors d'Alemanya",
             3 => 'La Segona Guerra Mundial',
         ],
         'marcador' => [583, 271],

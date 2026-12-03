@@ -1,5 +1,5 @@
 /* Arxiu Històric · Alemanya (1919 – 1945)
-   Registre d'entrada (formulari) → N1 línia cronològica de títols mundials · N2 targetes · N3 telegrames.
+   Registre d'entrada (formulari) → N1 línia cronològica de títols mundials · N2 menjars i ciutats · N3 telegrames.
    L'HTML és a les <template> de jocs/alemanya.blade.php i l'aspecte a joc.css.
    El rècord i el nivell on s'havia quedat el jugador els porta el motor (motor-joc.js). */
 
@@ -161,11 +161,28 @@ const FETS_ESPORT = [
     { any: 2023, text: 'Alemanya guanya per primer cop el Mundial de bàsquet' },
 ];
 
-const CONCEPTES_NAZISME = [
-    { nom: 'SA', any: 1921, il: 'il-sa', definicio: 'Milícia paramilitar del partit nazi. Els seus membres, els «camises marrons», atacaven els rivals polítics al carrer.' },
-    { nom: 'Incendi del Reichstag', any: 1933, il: 'il-reichstag', definicio: 'Foc al Parlament alemany que Hitler va fer servir d\'excusa per suspendre les llibertats i perseguir els comunistes.' },
-    { nom: 'Gestapo', any: 1933, il: 'il-gestapo', definicio: 'Policia secreta de l\'Estat nazi. Vigilava la població, perseguia els opositors i els enviava a camps de concentració.' },
-    { nom: 'Lleis de Nuremberg', any: 1935, il: 'il-nuremberg', definicio: 'Lleis racials que van treure la ciutadania alemanya als jueus i els van prohibir casar-se amb no jueus.' },
+// Nivell 2: es llegeix la descripció del menjar (sense el nom) i es tria d'on és
+const MENJARS = [
+    {
+        nom: 'Frankfurt', tipus: 'CIUTAT', il: 'il-frankfurt',
+        definicio: 'Salsitxa llarga i prima, de color rosat, que es menja calenta dins d\'un panet allargat amb mostassa.',
+        resposta: 'El frankfurt porta el nom de la ciutat de Frankfurt.',
+    },
+    {
+        nom: 'Hamburg', tipus: 'CIUTAT', il: 'il-hamburg',
+        definicio: 'Carn picada aixafada en forma de disc, feta a la planxa i servida entre les dues meitats d\'un panet rodó.',
+        resposta: 'L\'hamburguesa porta el nom de la ciutat d\'Hamburg.',
+    },
+    {
+        nom: 'Baviera', tipus: 'REGIÓ', il: 'il-baviera',
+        definicio: 'Pa en forma de llaç, amb la crosta marró i brillant i grans de sal gruixuda per sobre.',
+        resposta: 'El pretzel (Brezel) és el pa típic de Baviera.',
+    },
+    {
+        nom: 'Berlín', tipus: 'CIUTAT', il: 'il-berlin',
+        definicio: 'Salsitxa tallada a trossets i coberta de salsa de tomàquet amb curri en pols. Es va inventar el 1949.',
+        resposta: 'La currywurst es va inventar a Berlín el 1949.',
+    },
 ];
 
 const TELEGRAMES = [
@@ -229,26 +246,30 @@ const NIVELLS = [
     },
 
     {
-        titol: 'L\'ascens del nazisme',
-        instruccio: 'Llegeix el document de l\'arxiu i tria la targeta del concepte que descriu.',
-        nuria: 'En pocs anys, Hitler va convertir una democràcia en una dictadura.',
-        pistes: ['Les SA vestien uniforme marró.', 'El Reichstag era el Parlament alemany.', 'Nuremberg és la ciutat de les lleis racials.'],
-        reptes: CONCEPTES_NAZISME.length,
+        titol: 'Sabors d\'Alemanya',
+        instruccio: 'Llegeix la descripció del menjar i tria la ciutat o la regió d\'on és.',
+        nuria: 'Alemanya té menjars molt famosos arreu del món. Saps d\'on ve cadascun?',
+        pistes: [
+            'Fixa\'t en el nom del menjar: de vegades s\'assembla molt al de la ciutat.',
+            'Berlín és la capital d\'Alemanya: allà van posar curri per primer cop a una salsitxa.',
+            'A les festes de Baviera, el pa en forma de llaç no hi falta mai.',
+        ],
+        reptes: MENJARS.length,
 
         preparar(zona, motor) {
-            const preguntes = barrejar(CONCEPTES_NAZISME);
+            const preguntes = barrejar(MENJARS);
             let actual = 0;
 
             const documentArxiu = clonar('plantilla-document');
             const mostrarDocument = () => posarText(documentArxiu, {
-                '.targeta-definicio-etiqueta': `DOCUMENT ${actual + 1} DE ${preguntes.length} · QUÈ ÉS?`,
+                '.targeta-definicio-etiqueta': `MENJAR ${actual + 1} DE ${preguntes.length} · D'ON ÉS?`,
                 '.targeta-definicio-text': preguntes[actual].definicio,
             });
 
             const targetes = document.createElement('div');
             targetes.className = 'targetes';
-            targetes.append(...barrejar(CONCEPTES_NAZISME).map(({ nom, any, il }) => {
-                const targeta = posarText(clonar('plantilla-targeta'), { '.fitxa-etiqueta': any, '.fitxa-titol': nom });
+            targetes.append(...barrejar(MENJARS).map(({ nom, tipus, il }) => {
+                const targeta = posarText(clonar('plantilla-targeta'), { '.fitxa-etiqueta': tipus, '.fitxa-titol': nom });
                 targeta.dataset.nom = nom;
                 targeta.querySelector('.targeta-imatge').appendChild(clonar(il));
                 return targeta;
@@ -264,14 +285,14 @@ const NIVELLS = [
                     targeta.classList.remove('targeta--error');
                     void targeta.offsetWidth; // reinicia l'animació
                     targeta.classList.add('targeta--error');
-                    equivocat('No és aquest concepte. Torna a llegir el document.');
+                    equivocat('Aquest menjar no és d\'aquí. Torna a llegir la descripció.');
                     return;
                 }
-                const { nom, any } = preguntes[actual++];
+                const { resposta } = preguntes[actual++];
                 targeta.disabled = true;
                 targeta.classList.add('targeta--correcta');
                 motor.encert();
-                motor.diuNuria(`Correcte! ${nom}, ${any}.`);
+                motor.diuNuria(`Correcte! ${resposta}`);
                 motor.repteSuperat();
                 if (actual < preguntes.length) {
                     mostrarDocument();
