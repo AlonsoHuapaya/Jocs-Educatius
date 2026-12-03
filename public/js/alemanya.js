@@ -1,5 +1,5 @@
 /* Arxiu Històric · Alemanya (1919 – 1945)
-   Registre d'entrada (formulari) → N1 línia cronològica · N2 targetes · N3 telegrames.
+   Registre d'entrada (formulari) → N1 línia cronològica de títols mundials · N2 targetes · N3 telegrames.
    L'HTML és a les <template> de jocs/alemanya.blade.php i l'aspecte a joc.css.
    El rècord i el nivell on s'havia quedat el jugador els porta el motor (motor-joc.js). */
 
@@ -153,11 +153,12 @@ class LiniaCronologica {
 
 /* ---------- Dades ---------- */
 
-const FETS_WEIMAR = [
-    { any: 1919, text: 'S\'aprova la Constitució de Weimar' },
-    { any: 1923, text: 'Hiperinflació: el marc no val res' },
-    { any: 1929, text: 'Crac del 29 i atur massiu' },
-    { any: 1933, text: 'Hitler és nomenat canceller' },
+// Nivell 1: títols mundials de l'esport alemany, en ordre cronològic (el joc els barreja)
+const FETS_ESPORT = [
+    { any: 1938, text: 'Alemanya guanya el primer Mundial d\'handbol de la història' },
+    { any: 1994, text: 'Michael Schumacher guanya el seu primer títol mundial de Fórmula 1' },
+    { any: 2014, text: 'Alemanya guanya el Mundial de futbol del Brasil' },
+    { any: 2023, text: 'Alemanya guanya per primer cop el Mundial de bàsquet' },
 ];
 
 const CONCEPTES_NAZISME = [
@@ -190,18 +191,22 @@ let motor; // es crea quan l'agent s'ha registrat
 
 const NIVELLS = [
     {
-        titol: 'La República de Weimar',
+        titol: 'Campions del món',
         instruccio: 'Posa cada fet al seu any: arrossega\'l, o fes clic al fet i després a l\'any. Quan acabis, prem «Comprova».',
-        nuria: 'Comença just després de la Primera Guerra Mundial.',
-        pistes: ['La Constitució es va aprovar el 1919.', 'La crisi econòmica mundial va arribar el 1929.'],
-        reptes: FETS_WEIMAR.length,
+        nuria: 'Alemanya és un país de campions. Posa cada títol mundial al seu any.',
+        pistes: [
+            'El títol d\'handbol és el més antic: es va guanyar abans de la Segona Guerra Mundial.',
+            'Schumacher va guanyar el seu primer títol de Fórmula 1 vint anys abans del Mundial de futbol del Brasil.',
+            'El Mundial de bàsquet és el títol més recent de tots.',
+        ],
+        reptes: FETS_ESPORT.length,
 
         preparar(zona, motor) {
-            motor.diuNuria(`Benvingut/da a l'arxiu, agent ${memoria.llegir('agent')}. Comença just després de la Primera Guerra Mundial.`);
+            motor.diuNuria(`Hola, ${memoria.llegir('agent')}! Alemanya és un país de campions. Sabries dir quan va guanyar cada títol mundial?`);
             // Component nou a cada partida: el listener delegat no es duplica en reiniciar
             this.linia = new LiniaCronologica(clonar('plantilla-linia'));
-            FETS_WEIMAR.forEach(({ any }) => this.linia.afegirAny(any));
-            barrejar(FETS_WEIMAR).forEach((fet) => this.linia.afegirFet(fet));
+            FETS_ESPORT.forEach(({ any }) => this.linia.afegirAny(any));
+            barrejar(FETS_ESPORT).forEach((fet) => this.linia.afegirFet(fet));
             zona.appendChild(this.linia.arrel);
         },
 

@@ -24,7 +24,7 @@ return [
         'titol' => 'De Weimar al nazisme',
         'descripcio' => 'Com una democràcia en crisi va acabar en un estat totalitari i en guerra.',
         'nivells' => [
-            1 => 'La República de Weimar',
+            1 => 'Campions del món',
             2 => "L'ascens del nazisme",
             3 => 'La Segona Guerra Mundial',
         ],
