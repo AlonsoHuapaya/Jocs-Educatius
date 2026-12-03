@@ -49,7 +49,7 @@
         </div>
     </template>
 
-    {{-- Nivell 2: document de l'arxiu i targeta amb il·lustració --}}
+    {{-- Nivell 2: una victòria d'Espanya i targetes il·lustrades dels esports --}}
     <template id="plantilla-document">
         <div class="targeta-definicio">
             <p class="targeta-definicio-etiqueta"></p>
@@ -67,43 +67,46 @@
         </button>
     </template>
 
-    <template id="il-brigades">
+    {{-- Il·lustracions dels esports (els colors van per classe a joc.css) --}}
+    <template id="il-futbol">
         <svg viewBox="0 0 120 90" aria-hidden="true">
-            <circle class="il-aigua" cx="60" cy="46" r="26"/>
-            <path class="il-paper-fosc" d="M48 30 q8 -4 14 2 q4 6 -2 10 q-8 2 -6 10 q-6 2 -8 -6 q-4 -8 2 -16 Z M66 52 q8 -2 10 6 q-2 8 -10 8 q-4 -6 0 -14 Z"/>
-            <path class="il-linia" d="M34 46 h52 M60 20 v52 M60 20 c-14 12 -14 40 0 52 M60 20 c14 12 14 40 0 52"/>
-            <path class="il-accent" d="M6 14 l18 10 l-4 4 Z M114 14 l-18 10 l4 4 Z M6 80 l18 -10 l-4 -4 Z M114 80 l-18 -10 l4 -4 Z"/>
+            <path class="il-tinta" d="M27 26 h2 v50 h-2 Z M41 26 h2 v50 h-2 Z M55 26 h2 v50 h-2 Z M18 40 h48 v2 h-48 Z M18 54 h48 v2 h-48 Z M18 68 h48 v2 h-48 Z"/>
+            <path class="il-traç-paper" d="M16 78 V24 H68 V78" stroke-width="5"/>
+            <circle class="il-paper" cx="90" cy="62" r="16"/>
+            <path class="il-fosc" d="M90 55 l6.5 4.5 l-2.5 7.5 h-8 l-2.5 -7.5 Z M76 58 l4 -1 l2 5 l-3 4 l-4 -2 Z M104 58 l-4 -1 l-2 5 l3 4 l4 -2 Z M86 76 l2 -4 h4 l2 4 Z"/>
+            <rect class="il-accent" x="6" y="80" width="108" height="3"/>
         </svg>
     </template>
 
-    <template id="il-guernica">
+    <template id="il-basquet">
         <svg viewBox="0 0 120 90" aria-hidden="true">
-            <path class="il-paper-fosc" d="M30 16 h44 l10 -6 h6 l-6 8 l6 8 h-6 l-10 -6 h-14 l-12 10 h-8 l8 -10 h-18 l-4 4 h-6 l2 -6 Z"/>
-            <ellipse class="il-accent" cx="46" cy="34" rx="2.5" ry="4"/>
-            <ellipse class="il-accent" cx="58" cy="42" rx="2.5" ry="4"/>
-            <path class="il-accent" d="M40 66 q-4 -10 4 -16 q0 8 6 8 q2 -8 8 -10 q-2 10 6 12 q2 -6 6 -6 q2 8 -2 12 Z"/>
-            <path class="il-paper" d="M16 84 v-18 l12 -10 l12 10 v18 Z M44 84 v-14 h18 v14 Z M66 84 v-20 l10 -8 l10 8 v20 Z M90 84 v-12 h16 v12 Z"/>
-            <path class="il-fosc" d="M24 84 v-8 h8 v8 Z M74 74 h6 v6 h-6 Z"/>
+            <rect class="il-paper" x="56" y="6" width="46" height="30"/>
+            <path class="il-tinta" d="M70 18 h18 v2 h-18 Z M70 18 h2 v14 h-2 Z M86 18 h2 v14 h-2 Z"/>
+            <rect class="il-accent" x="64" y="36" width="30" height="4"/>
+            <path class="il-traç-paper" d="M67 40 L72 56 H86 L91 40 M72 56 L79 40 L86 56" stroke-width="2"/>
+            <circle class="il-marro" cx="34" cy="60" r="19"/>
+            <path class="il-linia" d="M15 60 h38 M34 41 v38 M21 46 q11 14 0 28 M47 46 q-11 14 0 28"/>
         </svg>
     </template>
 
-    <template id="il-ebre">
+    <template id="il-waterpolo">
         <svg viewBox="0 0 120 90" aria-hidden="true">
-            <path class="il-paper-fosc" d="M0 0 h120 v30 q-30 8 -60 0 q-30 -8 -60 4 Z"/>
-            <path class="il-aigua" d="M0 34 q30 -12 60 -4 q30 8 60 0 v26 q-30 8 -60 0 q-30 -8 -60 4 Z"/>
-            <path class="il-linia" d="M10 44 q10 -4 20 0 M50 50 q10 -4 20 0 M86 42 q10 -4 20 0"/>
-            <path class="il-paper-fosc" d="M0 64 q30 -12 60 -4 q30 8 60 0 v30 h-120 Z"/>
-            <path class="il-accent" d="M44 46 h30 l-6 8 h-18 Z"/>
-            <path class="il-paper" d="M58 46 v-14 l10 8 Z"/>
+            <circle class="il-accent" cx="60" cy="40" r="19"/>
+            <path class="il-linia" d="M41 40 q19 -11 38 0 M60 21 q-9 19 0 38 M45 28 q15 6 30 0"/>
+            <path class="il-aigua" d="M6 56 Q16 50 26 56 T46 56 T66 56 T86 56 T106 56 L114 56 V86 H6 Z"/>
+            <path class="il-traç-paper" d="M18 70 q6 -4 12 0 M54 76 q6 -4 12 0 M88 68 q6 -4 12 0" stroke-width="2"/>
         </svg>
     </template>
 
-    <template id="il-no-intervencio">
+    <template id="il-handbol">
         <svg viewBox="0 0 120 90" aria-hidden="true">
-            <rect class="il-paper" x="26" y="10" width="48" height="66"/>
-            <path class="il-tinta" d="M33 19 h34 v3 h-34 Z M33 27 h34 v3 h-34 Z M33 35 h26 v3 h-26 Z M33 43 h34 v3 h-34 Z M33 51 h20 v3 h-20 Z"/>
-            <circle class="il-traç-accent" cx="84" cy="56" r="18"/>
-            <path class="il-traç-accent" d="M71 43 L97 69"/>
+            <path class="il-tinta" d="M32 26 h2 v52 h-2 Z M46 26 h2 v52 h-2 Z M60 26 h2 v52 h-2 Z M20 42 h50 v2 h-50 Z M20 58 h50 v2 h-50 Z"/>
+            <rect class="il-paper" x="14" y="20" width="62" height="6"/>
+            <rect class="il-paper" x="14" y="20" width="6" height="60"/>
+            <rect class="il-paper" x="70" y="20" width="6" height="60"/>
+            <path class="il-accent" d="M28 20 h10 v6 h-10 Z M50 20 h10 v6 h-10 Z M14 34 h6 v10 h-6 Z M14 56 h6 v10 h-6 Z M70 34 h6 v10 h-6 Z M70 56 h6 v10 h-6 Z"/>
+            <circle class="il-paper-fosc" cx="96" cy="62" r="12"/>
+            <path class="il-linia" d="M84 62 q12 -6 24 0 M96 50 q-6 12 0 24"/>
         </svg>
     </template>
 

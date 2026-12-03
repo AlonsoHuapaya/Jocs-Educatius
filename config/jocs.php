@@ -39,7 +39,7 @@ return [
         'descripcio' => 'Les esperances de la Segona República, la Guerra Civil i quaranta anys de dictadura.',
         'nivells' => [
             1 => 'Ruta gastronòmica',
-            2 => 'La Guerra Civil',
+            2 => 'Campions!',
             3 => 'El franquisme',
         ],
         'marcador' => [300, 575],

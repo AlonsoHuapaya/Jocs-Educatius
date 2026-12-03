@@ -1,5 +1,5 @@
 /* Jocs per aprendre · Espanya
-   N1 situar plats típics al mapa · N2 triar targetes · N3 formulari amb l'any.
+   N1 situar plats típics al mapa · N2 triar l'esport de cada victòria · N3 formulari amb l'any.
    L'HTML és a les <template> de jocs/espanya.blade.php i l'aspecte a joc.css. */
 
 /* ---------- Utilitats ---------- */
@@ -123,11 +123,28 @@ const PLATS_CIUTATS = [
     { id: 'oviedo', ciutat: 'OVIEDO', titol: 'Cachopo: vedella arrebossada farcida de pernil i formatge' },
 ];
 
-const CONCEPTES_GUERRA = [
-    { nom: 'Brigades Internacionals', any: 1936, il: 'il-brigades', definicio: 'Voluntaris de més de cinquanta països que van venir a lluitar al costat de la República.' },
-    { nom: 'Bombardeig de Guernica', any: 1937, il: 'il-guernica', definicio: 'Atac aeri de la Legió Còndor alemanya que va arrasar una vila basca. Picasso el va convertir en un quadre.' },
-    { nom: 'Batalla de l\'Ebre', any: 1938, il: 'il-ebre', definicio: 'La batalla més llarga i sagnant de la guerra. La derrota va deixar la República gairebé sense exèrcit.' },
-    { nom: 'Comitè de No-Intervenció', any: 1936, il: 'il-no-intervencio', definicio: 'Acord de les potències europees per no ajudar cap bàndol. Alemanya i Itàlia no el van complir.' },
+// Nivell 2: es descriu una gran victòria de la selecció i s'ha de triar de quin esport és
+const VICTORIES = [
+    {
+        nom: 'Futbol', il: 'il-futbol',
+        definicio: 'Mundial de Sud-àfrica 2010: Espanya guanya la final contra Holanda.',
+        resposta: 'El 2010 Espanya va guanyar el seu primer Mundial de futbol.',
+    },
+    {
+        nom: 'Bàsquet', il: 'il-basquet',
+        definicio: 'Mundial del Japó 2006: Espanya guanya la final contra Grècia.',
+        resposta: 'El 2006 Espanya va guanyar el seu primer Mundial de bàsquet.',
+    },
+    {
+        nom: 'Waterpolo', il: 'il-waterpolo',
+        definicio: 'Jocs Olímpics d\'Atlanta 1996: Espanya guanya la medalla d\'or contra Croàcia.',
+        resposta: 'El 1996 Espanya va guanyar l\'or olímpic de waterpolo.',
+    },
+    {
+        nom: 'Handbol', il: 'il-handbol',
+        definicio: 'Mundial d\'Espanya 2013, a Barcelona: Espanya guanya la final contra Dinamarca.',
+        resposta: 'El 2013 Espanya va guanyar el Mundial d\'handbol jugant a casa.',
+    },
 ];
 
 const FETS_FRANQUISME = [
@@ -196,30 +213,30 @@ const NIVELLS = [
     },
 
     {
-        titol: 'La Guerra Civil',
-        instruccio: 'Llegeix el document de l\'arxiu i tria la targeta del concepte que descriu.',
-        nuria: 'Juliol de 1936: un cop d\'estat militar contra la República comença la guerra.',
+        titol: 'Campions!',
+        instruccio: 'Llegeix quina victòria va aconseguir Espanya i tria de quin esport és.',
+        nuria: 'Espanya ha guanyat títols en molts esports. Endevines a quin esport pertany cada victòria?',
         pistes: [
-            'Les Brigades estaven formades per voluntaris estrangers.',
-            'Guernica és un poble del País Basc.',
-            'L\'Ebre és un riu: la batalla va durar gairebé quatre mesos.',
+            'Al futbol es marquen pocs gols: la final del 2010 va acabar 1 a 0.',
+            'Al bàsquet es fan molts punts: la final del 2006 va acabar 70 a 47.',
+            'L\'únic d\'aquests títols que és una medalla olímpica és el del waterpolo.',
         ],
-        reptes: CONCEPTES_GUERRA.length,
+        reptes: VICTORIES.length,
 
         preparar(zona, motor) {
-            const preguntes = barrejar(CONCEPTES_GUERRA);
+            const preguntes = barrejar(VICTORIES);
             let actual = 0;
 
             const documentArxiu = clonar('plantilla-document');
             const mostrarDocument = () => omplir(documentArxiu, {
-                '.targeta-definicio-etiqueta': `DOCUMENT ${actual + 1} DE ${preguntes.length} · QUÈ ÉS?`,
+                '.targeta-definicio-etiqueta': `VICTÒRIA ${actual + 1} DE ${preguntes.length} · DE QUIN ESPORT ÉS?`,
                 '.targeta-definicio-text': preguntes[actual].definicio,
             });
 
             const targetes = document.createElement('div');
             targetes.className = 'targetes';
-            targetes.append(...barrejar(CONCEPTES_GUERRA).map(({ nom, any, il }) => {
-                const targeta = omplir(clonar('plantilla-targeta'), { '.fitxa-etiqueta': any, '.fitxa-titol': nom });
+            targetes.append(...barrejar(VICTORIES).map(({ nom, il }) => {
+                const targeta = omplir(clonar('plantilla-targeta'), { '.fitxa-etiqueta': 'ESPORT', '.fitxa-titol': nom });
                 targeta.dataset.nom = nom;
                 targeta.querySelector('.targeta-imatge').appendChild(clonar(il));
                 return targeta;
@@ -235,14 +252,14 @@ const NIVELLS = [
                     targeta.classList.remove('targeta--error');
                     void targeta.offsetWidth; // reinicia l'animació
                     targeta.classList.add('targeta--error');
-                    fallar(motor, 'No és aquest concepte. Torna a llegir el document.');
+                    fallar(motor, 'No és aquest esport. Torna a llegir la victòria.');
                     return;
                 }
                 targeta.disabled = true;
                 targeta.classList.add('targeta--correcta');
-                actual++;
+                const { resposta } = preguntes[actual++];
                 motor.encert();
-                motor.diuNuria(`Correcte! ${targeta.dataset.nom}.`);
+                motor.diuNuria(`Correcte! ${resposta}`);
                 motor.repteSuperat();
                 if (actual < preguntes.length) {
                     mostrarDocument();
