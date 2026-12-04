@@ -1,5 +1,5 @@
 /* Jocs per aprendre · Alemanya
-   Registre d'entrada (formulari) → N1 línia cronològica de títols mundials · N2 menjars i ciutats · N3 telegrames de vertader o fals.
+   Passaport de viatger (formulari) → N1 línia cronològica de títols mundials · N2 menjars i ciutats · N3 telegrames de vertader o fals.
    L'HTML és a les <template> de jocs/alemanya.blade.php i l'aspecte a joc.css.
    El rècord i el nivell on s'havia quedat el jugador els porta el motor (motor-joc.js). */
 
@@ -308,7 +308,7 @@ const NIVELLS = [
     {
         titol: 'Història d\'Alemanya',
         instruccio: 'Arrossega cada telegrama a la safata VERTADER o FALS (o fes clic a la safata) abans que s\'acabi el temps.',
-        nuria: 'Han arribat telegrames sobre la història d\'Alemanya. Alguns diuen mentides: arxiva\'ls bé. Necessites 5 encerts.',
+        nuria: 'Han arribat telegrames sobre la història d\'Alemanya. Alguns diuen mentides: classifica\'ls bé. Necessites 5 encerts.',
         pistes: ['El Mur de Berlín dividia la ciutat de Berlín en dues parts: l\'est i l\'oest.'],
         reptes: 5,
 
@@ -369,10 +369,10 @@ const NIVELLS = [
                     return;
                 }
                 motor.encert();
-                motor.diuNuria('Correcte! Telegrama arxivat.');
+                motor.diuNuria('Correcte!');
                 motor.repteSuperat();
                 if (encerts() === this.reptes) {
-                    motor.diuNuria(`Has arxivat bé ${encerts()} de ${historial.length} telegrames.`);
+                    motor.diuNuria(`Has classificat bé ${encerts()} de ${historial.length} telegrames.`);
                 }
             };
 
@@ -405,7 +405,7 @@ function iniciar() {
     motor = new MotorJoc({ nivells: NIVELLS });
 }
 
-/** Formulari previ: valida el nom d'agent i, si és correcte, arrenca el joc */
+/** Passaport de viatger: valida el nom (es desa amb la clau 'agent') i, si és correcte, arrenca el joc */
 function demanarRegistre() {
     const formulari = clonar('plantilla-registre');
     const camp = formulari.querySelector('#agent-nom');
@@ -424,7 +424,7 @@ function demanarRegistre() {
         const nom = camp.value.trim().replace(/\s+/g, ' ');
 
         if (nom === '') {
-            return avisar('Escriu el teu nom d\'agent.');
+            return avisar('Escriu el teu nom al passaport.');
         }
         if (nom.length < 3 || nom.length > 20) {
             return avisar('El nom ha de tenir entre 3 i 20 caràcters.');
@@ -438,10 +438,10 @@ function demanarRegistre() {
 
     mostrarControls(false);
     posarText(document, {
-        '#repte-eyebrow': 'REGISTRE D\'ENTRADA',
-        '#repte-titol': 'Identifica\'t, agent',
-        '#repte-instruccio': 'Escriu el teu nom d\'agent per obrir l\'expedient d\'Alemanya.',
-        '#nuria-text': 'Hola! Soc la Núria, l\'arxivera. Abans d\'entrar a l\'arxiu, digue\'m el teu nom d\'agent.',
+        '#repte-eyebrow': 'CONTROL D\'ENTRADA',
+        '#repte-titol': 'El teu passaport',
+        '#repte-instruccio': 'Escriu el teu nom al passaport per entrar a Alemanya.',
+        '#nuria-text': 'Hola! Soc la Núria, la teva guia. Com et dius?',
     });
     document.getElementById('zona-joc').replaceChildren(formulari);
     camp.focus();

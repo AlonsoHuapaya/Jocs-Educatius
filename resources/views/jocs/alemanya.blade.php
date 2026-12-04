@@ -1,6 +1,6 @@
 @extends('plantillas.joc')
 
-@section('title', $joc['nom'] . ' | Arxiu Històric')
+@section('title', $joc['nom'] . ' | Jocs per aprendre')
 
 @section('content')
     {{-- La mecànica de cada nivell la crea public/js/alemanya.js --}}
@@ -12,20 +12,20 @@
         la buida a cada nivell. El JS només les clona i les omple.
     --}}
 
-    {{-- Registre d'entrada: formulari abans de començar --}}
+    {{-- Passaport de viatger: formulari abans de començar --}}
     <template id="plantilla-registre">
         <form class="dossier" novalidate>
             <p class="dossier-cap">
-                <span>ARXIU HISTÒRIC · REGISTRE D'ENTRADA</span>
-                <span>EXPEDIENT ALEMANYA</span>
+                <span>PASSAPORT · CONTROL D'ENTRADA</span>
+                <span>PARADA ALEMANYA</span>
             </p>
-            <p class="dossier-text">Abans d'obrir l'expedient, signa el registre de l'arxiu.</p>
+            <p class="dossier-text">Abans d'entrar a Alemanya, escriu el teu nom al passaport.</p>
             <div class="dossier-camp">
-                <label class="dossier-etiqueta" for="agent-nom">NOM D'AGENT</label>
+                <label class="dossier-etiqueta" for="agent-nom">NOM DEL VIATGER</label>
                 <input class="dossier-any dossier-nom" id="agent-nom" name="agent" type="text"
                        maxlength="20" autocomplete="nickname" placeholder="El teu nom"
                        aria-describedby="agent-error">
-                <button class="btn-joc btn-joc--principal" type="submit">ENTRA A L'ARXIU</button>
+                <button class="btn-joc btn-joc--principal" type="submit">ENTRA A ALEMANYA</button>
             </div>
             <p class="dossier-error" id="agent-error" role="alert"></p>
         </form>

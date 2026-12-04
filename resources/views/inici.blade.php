@@ -103,7 +103,7 @@
     <aside class="expedients">
         @if ($jocActual)
             <div class="continua">
-                <div class="eyebrow">On ho vas deixar</div>
+                <div class="eyebrow">{{ $completats === 0 ? 'Comença aquí' : 'On ho vas deixar' }}</div>
                 <h2>Parada {{ $jocActual['numero'] }} · {{ $jocActual['nom'] }}</h2>
                 <a class="btn" href="{{ route('joc.show', $jocs->search($jocActual)) }}">
                     {{ $completats === 0 ? 'Comença el viatge' : 'Continua el viatge' }}

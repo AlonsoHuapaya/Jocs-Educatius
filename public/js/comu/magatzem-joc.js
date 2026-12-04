@@ -1,5 +1,5 @@
 /* =========================================================
-   Arxiu Històric · Magatzem del joc (magatzem-joc.js)
+   Jocs per aprendre · Magatzem del joc (magatzem-joc.js)
 
    Desa al navegador (localStorage) dues dades de cada joc:
        - el nivell on s'ha quedat l'usuari;

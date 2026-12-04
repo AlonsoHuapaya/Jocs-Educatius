@@ -1,5 +1,5 @@
 /* =========================================================
-   Arxiu Històric · Motor comú dels jocs (motor-joc.js)
+   Jocs per aprendre · Motor comú dels jocs (motor-joc.js)
 
    Gestiona tot el que és igual als tres jocs: nivells, temps,
    intents, pistes de la Núria, puntuació, rècords, modals,
@@ -32,9 +32,9 @@
        const motor = new MotorJoc({
            nivells: [
                {
-                   titol: 'Ordena els fets que van portar Mussolini al poder',
-                   instruccio: 'Arrossega cada fitxa al seu any i prem «Comprova».',
-                   nuria: 'Comença pel final de la Gran Guerra.',
+                   titol: 'Viatge en el temps',
+                   instruccio: 'Arrossega cada fitxa al seu lloc i prem «Comprova».',
+                   nuria: 'Ordena els fets del més antic al més recent.',
                    pistes: ['Primera pista…', 'Segona pista…'],
                    reptes: 4,
                    preparar(zona, motor) {
@@ -346,7 +346,7 @@ class MotorJoc {
             ],
             botons: [
                 esUltim
-                    ? { text: 'TANCA L\'EXPEDIENT', classe: 'btn-joc--principal', accio: () => this.#expedientResolt() }
+                    ? { text: 'COMPLETA LA PARADA', classe: 'btn-joc--principal', accio: () => this.#paradaCompletada() }
                     : { text: 'SEGÜENT NIVELL', classe: 'btn-joc--principal', accio: () => this.#carregarNivell(this.#nivellActual + 1) },
             ],
         });
@@ -361,7 +361,7 @@ class MotorJoc {
 
         this.#obrirModal({
             eyebrow: `NIVELL ${this.#nivellActual} · ${this.#nomNivell()}`,
-            titol: 'L\'expedient s\'ha de tornar a revisar',
+            titol: 'Gairebé! Torna-ho a provar',
             text: `${motiu} Torna-ho a provar: la Núria t'ajudarà si li demanes una pista.`,
             botons: [
                 { text: 'TORNA AL MAPA', classe: 'btn-joc--fantasma', accio: () => this.#tornarAlMapa() },
@@ -370,11 +370,11 @@ class MotorJoc {
         });
     }
 
-    #expedientResolt() {
+    #paradaCompletada() {
         this.#obrirModal({
-            eyebrow: 'EXPEDIENT RESOLT',
-            titol: `Has resolt l'expedient de ${document.querySelector('.joc-pais-nom').textContent}`,
-            text: `Has aconseguit ${this.#puntsTotals} punts en total. La Núria ja té una peça més del patró.`,
+            eyebrow: 'PASSAPORT SEGELLAT',
+            titol: `Parada completada: ${document.querySelector('.joc-pais-nom').textContent}`,
+            text: `Has aconseguit ${this.#puntsTotals} punts en total i ja tens un segell més al passaport.`,
             botons: [
                 { text: 'CONTINUA', classe: 'btn-joc--principal', accio: () => this.#enviarSuperat() },
             ],
@@ -393,7 +393,7 @@ class MotorJoc {
 
         this.#obrirModal({
             eyebrow: 'PAUSA',
-            titol: 'Investigació en pausa',
+            titol: 'Joc en pausa',
             text: 'El temps s\'ha aturat. Pots continuar quan vulguis.',
             botons: [
                 { text: 'TORNA AL MAPA', classe: 'btn-joc--fantasma', accio: () => this.#tornarAlMapa() },
@@ -512,7 +512,7 @@ class MotorJoc {
         return Math.max(0, punts);
     }
 
-    /** El marcador mostra els punts del nivell actual (els totals surten en acabar l'expedient) */
+    /** El marcador mostra els punts del nivell actual (els totals surten en acabar la parada) */
     #actualitzarPunts() {
         if (this.#nivellEnCurs) {
             this.#el.punts.textContent = this.#puntsNivell();
@@ -746,7 +746,7 @@ class MotorJoc {
         console.table(this.#metriques);
     }
 
-    /** Envia el formulari que desbloqueja el següent expedient */
+    /** Envia el formulari que desbloqueja la parada següent */
     #enviarSuperat() {
         this.#enviarMetriques();
         this.#el.formSuperat.submit();

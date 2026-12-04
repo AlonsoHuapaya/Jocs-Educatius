@@ -1,6 +1,6 @@
 @extends('plantillas.joc')
 
-@section('title', $joc['nom'] . ' | Arxiu Històric')
+@section('title', $joc['nom'] . ' | Jocs per aprendre')
 
 @section('content')
     {{-- La mecànica de cada nivell la crea public/js/italia.js --}}

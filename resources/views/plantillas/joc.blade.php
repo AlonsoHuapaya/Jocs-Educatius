@@ -157,7 +157,7 @@
         </main>
 
         {{-- ===================== MODAL COMÚ ===================== --}}
-        {{-- El motor hi posa el contingut: briefing, pausa, nivell superat, sense intents i expedient resolt --}}
+        {{-- El motor hi posa el contingut: briefing, pausa, nivell superat, sense intents i parada completada --}}
         <div id="modal" class="modal ocult" role="dialog" aria-modal="true" aria-labelledby="modal-titol">
             <div class="modal-caixa">
                 <p id="modal-eyebrow" class="eyebrow eyebrow--joc"></p>
@@ -167,7 +167,7 @@
             </div>
         </div>
 
-        {{-- En acabar el nivell 3, el motor envia aquest formulari per desbloquejar el següent expedient --}}
+        {{-- En acabar el nivell 3, el motor envia aquest formulari per desbloquejar la parada següent --}}
         <form id="form-superat" method="POST" action="{{ route('joc.superat', $codi) }}" hidden>
             @csrf
         </form>

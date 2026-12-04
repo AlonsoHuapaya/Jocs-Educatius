@@ -1,5 +1,5 @@
 /* =========================================================
-   Arxiu Històric · Full d'estils únic
+   Jocs per aprendre · Full d'estils únic
    1. Base comuna (variables, reset, tipografia i botons)
    2. Login i registre
    3. Pantalla principal (mapa)
@@ -126,13 +126,11 @@ body {
     flex-direction: column;
     justify-content: space-between;
 
-    background:
-        linear-gradient(
-            rgba(15, 15, 13, 0.65),
-            rgba(15, 15, 13, 0.9)
-        ),
-        url('https://images.unsplash.com/photo-1461360370896-922624d12aa1?q=80&w=1200')
-        center/cover;
+    /* Fons fosc sense foto: no depèn de cap imatge externa */
+    background: linear-gradient(
+        rgba(15, 15, 13, 0.65),
+        rgba(15, 15, 13, 0.9)
+    );
 
     border-right: 1px solid #494537;
 }
