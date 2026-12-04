@@ -40,7 +40,7 @@ return [
         'nivells' => [
             1 => 'Ruta gastronòmica',
             2 => 'Campions!',
-            3 => 'El franquisme',
+            3 => 'Moments de la història',
         ],
         'marcador' => [300, 575],
     ],

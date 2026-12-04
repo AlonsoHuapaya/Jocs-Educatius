@@ -114,7 +114,7 @@
     <template id="plantilla-dossier">
         <form class="dossier" novalidate>
             <p class="dossier-cap">
-                <span>ARXIU DEL RÈGIM · EXPEDIENT</span>
+                <span>HISTÒRIA I CIÈNCIA · FET</span>
                 <span class="dossier-numero"></span>
             </p>
             <p class="dossier-text"></p>
@@ -122,11 +122,11 @@
                 <label class="dossier-etiqueta" for="dossier-any">ANY</label>
                 <input class="dossier-any" id="dossier-any" name="any" type="text"
                        inputmode="numeric" maxlength="4" autocomplete="off"
-                       placeholder="19__" aria-describedby="dossier-error">
-                <button class="btn-joc btn-joc--principal" type="submit">ARXIVA</button>
+                       placeholder="____" aria-describedby="dossier-error">
+                <button class="btn-joc btn-joc--principal" type="submit">RESPON</button>
             </div>
             <p class="dossier-error" id="dossier-error" role="alert"></p>
-            <span class="segell-arxiu" aria-hidden="true">ARXIVAT</span>
+            <span class="segell-arxiu" aria-hidden="true">CORRECTE</span>
         </form>
     </template>
 

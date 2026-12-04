@@ -147,16 +147,17 @@ const VICTORIES = [
     },
 ];
 
-const FETS_FRANQUISME = [
-    { any: 1939, text: 'Acaba la Guerra Civil i comença la dictadura del general Franco.' },
-    { any: 1953, text: 'Espanya signa els Pactes de Madrid amb els Estats Units.' },
-    { any: 1955, text: 'Espanya és admesa a l\'Organització de les Nacions Unides (ONU).' },
-    { any: 1959, text: 'El Pla d\'Estabilització obre l\'economia i comença el «desarrollisme».' },
-    { any: 1975, text: 'Mor Franco i Joan Carles I és proclamat rei.' },
+// Nivell 3: moments de la història i la ciència d'Espanya. Alguns textos donen una pista de l'any
+const FETS_HISTORIA = [
+    { any: 1492, text: 'Cristòfor Colom arriba a Amèrica amb tres caravel·les: la Pinta, la Niña i la Santa Maria.' },
+    { any: 1906, text: 'Santiago Ramón y Cajal, l\'investigador del cervell, guanya el Premi Nobel de Medicina. Va ser l\'any 6 del segle XX.' },
+    { any: 1958, text: 'Enric Bernat crea el Chupa Chups, el caramel amb pal que es va fer famós a tot el món. Va ser l\'any 58 del segle XX.' },
+    { any: 1978, text: 'S\'aprova la Constitució espanyola, que encara avui és la llei més important del país.' },
+    { any: 1992, text: 'Barcelona organitza els Jocs Olímpics, amb el gos Cobi com a mascota.' },
 ];
 
 const FORMAT_ANY = /^\d{4}$/; // exactament quatre xifres
-const [INICI, FI] = [1939, 1975];
+const [INICI, FI] = [1400, 2000]; // tots els fets del nivell 3 són dins d'aquest rang
 
 /* ---------- Nivells ---------- */
 
@@ -272,14 +273,14 @@ const NIVELLS = [
     },
 
     {
-        titol: 'El franquisme',
-        instruccio: 'Escriu l\'any de cada fet i arxiva l\'expedient abans que s\'acabi el temps.',
-        nuria: 'L\'arxiu del règim està desordenat. Posa l\'any a cada expedient: et diré si és abans o després.',
-        pistes: ['Els Pactes amb els Estats Units i l\'entrada a l\'ONU van ser a mitjans dels anys cinquanta, amb dos anys de diferència.'],
-        reptes: FETS_FRANQUISME.length,
+        titol: 'Moments de la història',
+        instruccio: 'Escriu l\'any de cada fet abans que s\'acabi el temps.',
+        nuria: 'Cada fitxa explica un moment de la història d\'Espanya. Escriu-ne l\'any: si t\'equivoques, et diré si és abans o després.',
+        pistes: ['La Constitució es va aprovar el 1978, catorze anys abans dels Jocs Olímpics de Barcelona.'],
+        reptes: FETS_HISTORIA.length,
 
         preparar(zona, motor) {
-            const fets = barrejar(FETS_FRANQUISME);
+            const fets = barrejar(FETS_HISTORIA);
             let actual = 0;
 
             const resultats = document.createElement('ol');
@@ -323,7 +324,7 @@ const NIVELLS = [
                     return avisar('Escriu l\'any amb quatre xifres, per exemple 1960.');
                 }
                 if (any < INICI || any > FI) {
-                    return avisar(`El franquisme va de ${INICI} a ${FI}.`);
+                    return avisar(`Tots els fets d'aquest nivell són entre ${INICI} i ${FI}.`);
                 }
                 if (any !== fet.any) {
                     avisar(any < fet.any ? 'Massa aviat: va passar més tard.' : 'Massa tard: va passar abans.');
@@ -334,7 +335,7 @@ const NIVELLS = [
                 camp.disabled = boto.disabled = true;
                 resultats.children[actual++].className = 'punt--correcte';
                 motor.encert();
-                motor.diuNuria(`Correcte: ${fet.any}. Expedient arxivat.`);
+                motor.diuNuria(`Correcte: ${fet.any}!`);
                 motor.repteSuperat();
                 if (actual < fets.length) {
                     setTimeout(mostrarFet, 900);
