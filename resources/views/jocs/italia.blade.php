@@ -1,6 +1,6 @@
 @extends('plantillas.joc')
 
-@section('title', $joc['nom'] . ' | Arxiu Històric')
+@section('title', $joc['nom'] . ' | Jocs per aprendre')
 
 @section('content')
     {{-- La mecànica de cada nivell la crea public/js/italia.js --}}
@@ -37,10 +37,10 @@
         </div>
     </template>
 
-    {{-- Nivell 2: carpetes de l'arxiu on es classifiquen les mesures --}}
+    {{-- Nivell 2: caixes del rebost on es classifiquen els aliments --}}
     <template id="plantilla-classificacio">
         <div class="tauler">
-            <div class="linia-safata" tabindex="0" aria-label="Mesures per classificar"></div>
+            <div class="linia-safata" tabindex="0" aria-label="Aliments per classificar"></div>
             <div class="carpetes"></div>
         </div>
     </template>
@@ -57,15 +57,15 @@
         <span class="tira"></span>
     </template>
 
-    {{-- Nivell 3: dues columnes per unir causes i conseqüències --}}
+    {{-- Nivell 3: dues columnes per unir cada jugador amb el seu equip --}}
     <template id="plantilla-parelles">
         <div class="parelles">
             <div class="parelles-columna">
-                <p class="parelles-titol">CAUSES</p>
+                <p class="parelles-titol">JUGADORS</p>
                 <div class="parelles-llista" data-tipus="causa"></div>
             </div>
             <div class="parelles-columna">
-                <p class="parelles-titol">CONSEQÜÈNCIES</p>
+                <p class="parelles-titol">EQUIPS</p>
                 <div class="parelles-llista" data-tipus="consequencia"></div>
             </div>
         </div>

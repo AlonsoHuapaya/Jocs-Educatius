@@ -1,6 +1,6 @@
 @extends('plantillas.joc')
 
-@section('title', $joc['nom'] . ' | Arxiu Històric')
+@section('title', $joc['nom'] . ' | Jocs per aprendre')
 
 @section('content')
     {{-- La mecànica de cada nivell la crea public/js/espanya.js --}}
@@ -28,7 +28,7 @@
                     <path class="mapa-joc-pais" d="M470.9,301.5L470.0,302.3L467.1,301.7L462.7,301.9L462.5,299.7L463.0,298.1L463.7,296.5L466.5,299.5L470.8,299.9ZM534.1,235.3L538.4,236.8L542.6,234.9L544.9,235.2L547.3,235.9L548.0,239.4L546.3,243.5L543.8,247.7L541.6,252.2L540.0,257.4L536.3,260.7L532.9,262.6L525.2,259.5L520.8,258.8L519.4,257.5L518.0,252.0L516.0,250.3L513.0,249.7L510.7,251.3L507.6,254.5L505.6,251.6L502.9,251.2L501.7,249.5L501.6,247.2L518.5,232.7L523.3,229.4L534.0,225.2L535.8,225.5L534.5,227.8L534.6,228.6L536.0,229.5L535.8,231.2L534.5,232.6ZM583.0,228.7L582.3,229.4L568.7,224.0L564.3,223.7L563.2,222.8L563.1,219.4L563.3,217.9L572.0,216.6L579.2,218.3L583.6,224.5L584,225.5ZM463.8,288.1L462.4,291.6L455.8,290.7L454.1,289.4L455.3,285.4L457.3,284.8L457.2,282.1L459.1,279.2L468.3,276.5L470.6,278.4L471.2,281.1L465.9,287.2ZM319.8,41.9L320.0,43.8L321.5,46.5L323.2,47.4L326.8,48.8L329.4,48.9L333.1,49.5L335.6,51.0L335.8,53.4L335.1,56.1L333.7,58.5L332.8,60.5L333.7,61.6L335.1,62.4L336.4,62.6L337.4,62.3L338.1,60.8L339.4,58.9L340.2,58.7L340.2,59.7L340.8,60.9L345.4,63.1L355.3,66.8L359.2,66.9L362.4,67.3L363.4,68.9L369.9,74.9L371.3,74.7L374.1,74.7L377.5,74.1L379.8,72.9L381.5,73.1L383.3,74.3L385.4,75.2L388.2,77.1L390.7,79.6L392.3,80.4L402.2,78.3L404.5,79.8L406.8,79.7L409.5,79.2L415.3,79.7L420.0,79.4L420.4,78.7L420.6,73.1L421.3,71.1L422.3,70.5L425.1,70.8L435.3,73.7L439.5,75.5L443.6,77.0L447.1,77.0L449.4,78.0L452.9,83.1L452.6,85.8L452.8,86.7L453.3,88.6L453.3,90.6L454.2,91.9L455.7,92.0L457.8,91.4L459.8,90.6L463.5,88.1L464.6,87.7L471.1,90.0L474.0,91.5L475.1,93.3L476.5,95.1L478.5,95.3L481.1,93.3L485.2,91.1L492.5,92.4L500.6,94.5L504.1,94.6L504.1,93.3L504.6,91.5L505.9,90.6L507.8,90.2L510.6,89.2L513.6,87.4L516.7,86.6L520.1,87.5L524.3,88.2L526.9,88.0L528.1,91.4L530.3,92.6L531.3,95.6L527.8,97.5L525.6,97.8L525.4,103.1L526.4,104.6L528.5,105.8L529.2,107.3L530.2,115.0L526.4,119.9L520.7,125.5L492.8,144.1L486.4,152.6L483.9,154.6L462.6,160.9L447.6,167.2L440.5,169.4L431.8,179.3L427.7,183.4L431.2,184.3L435.4,188.7L434.1,190.8L428.4,194.1L425.9,195.2L424.5,194.7L423.1,195.2L414.0,212.0L405.5,224.3L400.8,229.6L396.1,237.4L385.9,257.7L385.9,263.4L392.0,283.0L395.1,288.1L399.6,292.3L408.0,295.7L410.0,299.3L407.3,302.9L399.4,309.4L385.4,318.2L379.4,324.9L378.3,331.3L374.1,334.4L372.8,343.3L370.4,349.3L369.8,351.2L367.2,355.9L367.0,359.1L371.5,363.5L369.4,365.5L367.2,366.4L362.1,367.0L344.9,368.0L331.2,377.9L324.3,386.6L318.2,402.7L310.6,412.3L307.2,414.1L301.9,409.9L295.3,409.3L288.8,410.8L285.6,414.0L280.3,415.9L275.1,414.3L264.2,413.5L259.2,413.6L251.4,416.2L244.8,414.4L233.7,413.5L209.5,415.2L206.6,416.2L203.5,420.2L195.6,426.8L184.0,426.9L173.2,431.0L170.5,433.8L165.8,441.3L164.2,446.9L163.4,447.0L162.3,445.6L160.5,445.9L159.5,450.3L155.4,452.1L152.1,452.7L144.0,448.9L137.3,443.5L133.7,443.1L128.2,434.7L125.8,429.4L124.2,423.8L124.6,421.7L124.2,419.8L119.1,417.4L118.0,412.2L122.1,405.8L125.3,403.0L127.2,402.3L122.6,402.4L119.0,406.5L114.9,399.5L98.0,385.4L99.3,382.4L99.2,380.7L96.2,384.1L94.0,385.0L85.1,384.0L74.8,385.2L72.8,371.1L71.7,365.7L71.6,362.3L74.7,354.5L77.7,351.4L81.8,344.9L86.9,339.5L91.8,338.4L94.1,337.7L96.0,333.5L97.3,329.9L96.5,329.4L90.8,330.0L81.1,314.1L81.5,311.6L83.0,308.0L84.1,303.5L84.5,299.8L87.3,296.8L91.5,293.9L95.1,289.6L97.0,285.2L97.7,281.3L95.8,278.4L90.2,276.6L85.0,265.0L84.1,257.9L82.9,257.0L79.5,253.7L76.4,247.5L76.0,246.5L79.6,245.6L94.0,246.2L97.1,245.1L97.6,244.6L100.4,240.0L103.6,232.4L104.4,227.7L103.5,225.7L99.0,220.7L98.9,219.3L99.8,217.1L102.6,214.8L106.6,212.2L108.8,209.9L108.4,208.1L107.3,206.1L107.2,204.3L108.1,202.1L108.6,194.5L109.2,192.6L108.8,185.7L108.1,180.0L105.4,172.6L106.1,171.0L107.5,169.7L112.0,167.4L115.9,161.5L121.3,156.8L128.3,153.1L133.1,148.8L135.2,145.5L136.6,144.6L136.2,143.0L135.4,140.6L132.8,138.3L129.3,136.9L125.4,136.8L123.1,136.3L122.5,134.4L122.9,129.7L122.9,124.9L122.2,122.8L120.5,121.1L116.9,121.4L114.0,119.9L111.6,119.5L110.2,120.4L103.5,119.9L100.7,119L98.6,118.0L97.4,118.4L96.6,119.3L96.4,120.8L95.9,122.6L93.3,124.2L87.6,125.7L83.2,125.3L79.0,123.9L77.7,122.9L75.8,122.0L67.3,122.5L66.3,121.8L63.3,123.4L58.9,125.3L56.5,125.2L55.6,124.8L55.3,123.8L53.7,120.4L54.3,118.7L58.0,113.8L57.8,112.6L56.4,110.8L55.3,108.4L55.0,107.2L52.7,106.8L50.4,108.0L41.3,109.9L39.2,110.7L35.2,113.0L30.9,116.5L27.9,117.1L26.7,115.8L27.0,107.0L32.2,101.5L35.7,98.1L34.2,97.4L30.6,97.2L31.0,94.4L32.8,93.3L34.7,90.4L32.8,88.9L31.5,86.9L31.8,81.7L32.4,79.6L32.1,77.4L24.6,80.0L22.7,79.4L23.0,75.5L27.4,70.0L27.9,68.3L23.3,67.1L19.9,63.9L18.0,61.3L16,57.4L16.2,54.1L19.1,46.7L22.6,44.6L25.6,43.4L32.1,38.5L40.4,40.0L45.7,39.2L50.5,36.8L53.3,36.3L57.7,34.2L57.8,31.0L56.4,28.5L57.9,26.4L62.9,23.8L68.4,20.5L74.6,20.2L81.0,17.2L85.1,19.6L88.8,19.1L92.9,21.7L98.1,27.6L106.2,30.3L112.8,28.8L124.2,28.9L130.0,29.9L140.3,28.9L146.1,29.6L155.5,27.1L162.8,30.8L176.9,32.8L185.3,35.9L208.9,41.2L217.5,41.4L229.6,38.9L234.7,36.9L239.4,38.2L246.3,35.9L249.6,36.3L253.8,39.7L269.0,44.2L273.0,40.4L275.9,39.6L286.7,41.9L297.7,46.6L303.5,46.8L311.8,45.5L318.5,42.3Z"/>
                 </svg>
             </div>
-            <div class="linia-safata" tabindex="0" aria-label="Fets per situar"></div>
+            <div class="linia-safata" tabindex="0" aria-label="Plats per situar"></div>
         </div>
     </template>
 
@@ -37,7 +37,7 @@
             <span class="agulla-punt"></span>
             <span class="agulla-info">
                 <span class="agulla-nom"></span>
-                <span class="agulla-lloc" data-forat>Deixa-hi un fet</span>
+                <span class="agulla-lloc" data-forat>Deixa-hi un plat</span>
             </span>
         </div>
     </template>
@@ -49,7 +49,7 @@
         </div>
     </template>
 
-    {{-- Nivell 2: document de l'arxiu i targeta amb il·lustració --}}
+    {{-- Nivell 2: una victòria d'Espanya i targetes il·lustrades dels esports --}}
     <template id="plantilla-document">
         <div class="targeta-definicio">
             <p class="targeta-definicio-etiqueta"></p>
@@ -67,43 +67,46 @@
         </button>
     </template>
 
-    <template id="il-brigades">
+    {{-- Il·lustracions dels esports (els colors van per classe a joc.css) --}}
+    <template id="il-futbol">
         <svg viewBox="0 0 120 90" aria-hidden="true">
-            <circle class="il-aigua" cx="60" cy="46" r="26"/>
-            <path class="il-paper-fosc" d="M48 30 q8 -4 14 2 q4 6 -2 10 q-8 2 -6 10 q-6 2 -8 -6 q-4 -8 2 -16 Z M66 52 q8 -2 10 6 q-2 8 -10 8 q-4 -6 0 -14 Z"/>
-            <path class="il-linia" d="M34 46 h52 M60 20 v52 M60 20 c-14 12 -14 40 0 52 M60 20 c14 12 14 40 0 52"/>
-            <path class="il-accent" d="M6 14 l18 10 l-4 4 Z M114 14 l-18 10 l4 4 Z M6 80 l18 -10 l-4 -4 Z M114 80 l-18 -10 l4 -4 Z"/>
+            <path class="il-tinta" d="M27 26 h2 v50 h-2 Z M41 26 h2 v50 h-2 Z M55 26 h2 v50 h-2 Z M18 40 h48 v2 h-48 Z M18 54 h48 v2 h-48 Z M18 68 h48 v2 h-48 Z"/>
+            <path class="il-traç-paper" d="M16 78 V24 H68 V78" stroke-width="5"/>
+            <circle class="il-paper" cx="90" cy="62" r="16"/>
+            <path class="il-fosc" d="M90 55 l6.5 4.5 l-2.5 7.5 h-8 l-2.5 -7.5 Z M76 58 l4 -1 l2 5 l-3 4 l-4 -2 Z M104 58 l-4 -1 l-2 5 l3 4 l4 -2 Z M86 76 l2 -4 h4 l2 4 Z"/>
+            <rect class="il-accent" x="6" y="80" width="108" height="3"/>
         </svg>
     </template>
 
-    <template id="il-guernica">
+    <template id="il-basquet">
         <svg viewBox="0 0 120 90" aria-hidden="true">
-            <path class="il-paper-fosc" d="M30 16 h44 l10 -6 h6 l-6 8 l6 8 h-6 l-10 -6 h-14 l-12 10 h-8 l8 -10 h-18 l-4 4 h-6 l2 -6 Z"/>
-            <ellipse class="il-accent" cx="46" cy="34" rx="2.5" ry="4"/>
-            <ellipse class="il-accent" cx="58" cy="42" rx="2.5" ry="4"/>
-            <path class="il-accent" d="M40 66 q-4 -10 4 -16 q0 8 6 8 q2 -8 8 -10 q-2 10 6 12 q2 -6 6 -6 q2 8 -2 12 Z"/>
-            <path class="il-paper" d="M16 84 v-18 l12 -10 l12 10 v18 Z M44 84 v-14 h18 v14 Z M66 84 v-20 l10 -8 l10 8 v20 Z M90 84 v-12 h16 v12 Z"/>
-            <path class="il-fosc" d="M24 84 v-8 h8 v8 Z M74 74 h6 v6 h-6 Z"/>
+            <rect class="il-paper" x="56" y="6" width="46" height="30"/>
+            <path class="il-tinta" d="M70 18 h18 v2 h-18 Z M70 18 h2 v14 h-2 Z M86 18 h2 v14 h-2 Z"/>
+            <rect class="il-accent" x="64" y="36" width="30" height="4"/>
+            <path class="il-traç-paper" d="M67 40 L72 56 H86 L91 40 M72 56 L79 40 L86 56" stroke-width="2"/>
+            <circle class="il-marro" cx="34" cy="60" r="19"/>
+            <path class="il-linia" d="M15 60 h38 M34 41 v38 M21 46 q11 14 0 28 M47 46 q-11 14 0 28"/>
         </svg>
     </template>
 
-    <template id="il-ebre">
+    <template id="il-waterpolo">
         <svg viewBox="0 0 120 90" aria-hidden="true">
-            <path class="il-paper-fosc" d="M0 0 h120 v30 q-30 8 -60 0 q-30 -8 -60 4 Z"/>
-            <path class="il-aigua" d="M0 34 q30 -12 60 -4 q30 8 60 0 v26 q-30 8 -60 0 q-30 -8 -60 4 Z"/>
-            <path class="il-linia" d="M10 44 q10 -4 20 0 M50 50 q10 -4 20 0 M86 42 q10 -4 20 0"/>
-            <path class="il-paper-fosc" d="M0 64 q30 -12 60 -4 q30 8 60 0 v30 h-120 Z"/>
-            <path class="il-accent" d="M44 46 h30 l-6 8 h-18 Z"/>
-            <path class="il-paper" d="M58 46 v-14 l10 8 Z"/>
+            <circle class="il-accent" cx="60" cy="40" r="19"/>
+            <path class="il-linia" d="M41 40 q19 -11 38 0 M60 21 q-9 19 0 38 M45 28 q15 6 30 0"/>
+            <path class="il-aigua" d="M6 56 Q16 50 26 56 T46 56 T66 56 T86 56 T106 56 L114 56 V86 H6 Z"/>
+            <path class="il-traç-paper" d="M18 70 q6 -4 12 0 M54 76 q6 -4 12 0 M88 68 q6 -4 12 0" stroke-width="2"/>
         </svg>
     </template>
 
-    <template id="il-no-intervencio">
+    <template id="il-handbol">
         <svg viewBox="0 0 120 90" aria-hidden="true">
-            <rect class="il-paper" x="26" y="10" width="48" height="66"/>
-            <path class="il-tinta" d="M33 19 h34 v3 h-34 Z M33 27 h34 v3 h-34 Z M33 35 h26 v3 h-26 Z M33 43 h34 v3 h-34 Z M33 51 h20 v3 h-20 Z"/>
-            <circle class="il-traç-accent" cx="84" cy="56" r="18"/>
-            <path class="il-traç-accent" d="M71 43 L97 69"/>
+            <path class="il-tinta" d="M32 26 h2 v52 h-2 Z M46 26 h2 v52 h-2 Z M60 26 h2 v52 h-2 Z M20 42 h50 v2 h-50 Z M20 58 h50 v2 h-50 Z"/>
+            <rect class="il-paper" x="14" y="20" width="62" height="6"/>
+            <rect class="il-paper" x="14" y="20" width="6" height="60"/>
+            <rect class="il-paper" x="70" y="20" width="6" height="60"/>
+            <path class="il-accent" d="M28 20 h10 v6 h-10 Z M50 20 h10 v6 h-10 Z M14 34 h6 v10 h-6 Z M14 56 h6 v10 h-6 Z M70 34 h6 v10 h-6 Z M70 56 h6 v10 h-6 Z"/>
+            <circle class="il-paper-fosc" cx="96" cy="62" r="12"/>
+            <path class="il-linia" d="M84 62 q12 -6 24 0 M96 50 q-6 12 0 24"/>
         </svg>
     </template>
 
@@ -111,7 +114,7 @@
     <template id="plantilla-dossier">
         <form class="dossier" novalidate>
             <p class="dossier-cap">
-                <span>ARXIU DEL RÈGIM · EXPEDIENT</span>
+                <span>HISTÒRIA I CIÈNCIA · FET</span>
                 <span class="dossier-numero"></span>
             </p>
             <p class="dossier-text"></p>
@@ -119,11 +122,11 @@
                 <label class="dossier-etiqueta" for="dossier-any">ANY</label>
                 <input class="dossier-any" id="dossier-any" name="any" type="text"
                        inputmode="numeric" maxlength="4" autocomplete="off"
-                       placeholder="19__" aria-describedby="dossier-error">
-                <button class="btn-joc btn-joc--principal" type="submit">ARXIVA</button>
+                       placeholder="____" aria-describedby="dossier-error">
+                <button class="btn-joc btn-joc--principal" type="submit">RESPON</button>
             </div>
             <p class="dossier-error" id="dossier-error" role="alert"></p>
-            <span class="segell-arxiu" aria-hidden="true">ARXIVAT</span>
+            <span class="segell-arxiu" aria-hidden="true">CORRECTE</span>
         </form>
     </template>
 

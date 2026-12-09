@@ -1,5 +1,5 @@
 /* =========================================================
-   Arxiu Històric · Arrossegar i deixar anar (arrossegar.js)
+   Jocs per aprendre · Arrossegar i deixar anar (arrossegar.js)
 
    Dues funcions per fer servir l'API Drag and Drop als jocs:
        ferArrossegable(fitxa)            → la fitxa es pot arrossegar

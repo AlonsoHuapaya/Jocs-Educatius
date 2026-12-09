@@ -19,7 +19,7 @@ class JocController extends Controller
 
         if (Auth::user()->estatJoc($joc['numero']) === 'bloquejat') {
             return redirect()->route('inici')
-                ->with('error', "Encara no has desbloquejat l'expedient de {$joc['nom']}.");
+                ->with('error', "Encara no has desbloquejat la parada de {$joc['nom']}.");
         }
 
         $vista = view()->exists("jocs.$codi") ? "jocs.$codi" : 'jocs.en-construccio';
@@ -38,6 +38,6 @@ class JocController extends Controller
         Auth::user()->superarJoc($joc['numero']);
 
         return redirect()->route('inici')
-            ->with('success', "Expedient de {$joc['nom']} resolt!");
+            ->with('success', "Parada de {$joc['nom']} completada!");
     }
 }

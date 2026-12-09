@@ -16,49 +16,49 @@
     <body>
         <div class="container">
 
+            {{-- Panell esquerre: és igual a totes les pàgines que fan servir aquesta plantilla --}}
             <section class="history-panel">
 
                 <div class="logo">
-                    ARXIU <span>HISTÒRIC</span>
+                    JOCS <span>PER APRENDRE</span>
                 </div>
 
                 <div class="history-content">
 
                     <div class="eyebrow">
-                        Història · Memòria · Investigació
+                        Esport · Ciència · Gastronomia
                     </div>
 
                     <h1>
-                        @yield('history-title')
+                        Tres països,<br>
+                        nou reptes,<br>
+                        <span>un viatge.</span>
                     </h1>
 
                     <p>
-                        @yield('history-text')
+                        Viatja per Itàlia, Alemanya i Espanya i posa a prova
+                        el que saps d'esport, ciència i gastronomia.
+                        Supera els reptes de cada país per desbloquejar
+                        la parada següent.
                     </p>
 
                 </div>
 
+                {{-- Les parades del viatge surten de config/jocs.php, en l'ordre en què es desbloquegen --}}
                 <div class="timeline">
 
-                    <div class="timeline-item">
-                        <small>1922</small>
-                        <span>Itàlia feixista</span>
-                    </div>
-
-                    <div class="timeline-item">
-                        <small>1936</small>
-                        <span>Guerra Civil Espanyola</span>
-                    </div>
-
-                    <div class="timeline-item">
-                        <small>1939</small>
-                        <span>Segona Guerra Mundial</span>
-                    </div>
+                    @foreach (config('jocs') as $joc)
+                        <div class="timeline-item">
+                            <small>Parada {{ ['I', 'II', 'III', 'IV', 'V'][$joc['numero'] - 1] ?? $joc['numero'] }}</small>
+                            <span>{{ $joc['nom'] }}</span>
+                        </div>
+                    @endforeach
 
                 </div>
 
             </section>
 
+            {{-- Panell dret: cada pàgina hi posa el seu contingut (login, registre…) --}}
             @yield('content')
 
         </div>

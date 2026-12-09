@@ -1,5 +1,5 @@
-/* Arxiu Històric · Itàlia (1918 – 1945)
-   N1 ordenar fets · N2 classificar mesures en carpetes · N3 unir causes i conseqüències.
+/* Jocs per aprendre · Itàlia
+   N1 ordenar fets de la història d'Itàlia · N2 classificar aliments en caixes · N3 unir cada jugador amb el seu equip.
    L'HTML és a les <template> de jocs/italia.blade.php i l'aspecte a joc.css. */
 
 /* ---------- Utilitats ---------- */
@@ -115,55 +115,69 @@ class Tauler {
 
 const ORDINALS = ['1r', '2n', '3r', '4t', '5è'];
 
-// Nivell 1: en ordre cronològic (el joc els barreja)
-const FETS_ASCENS = [
-    { id: 'guerra', any: 1918, titol: 'Acaba la Gran Guerra: Itàlia guanya, però queda arruïnada i decebuda' },
-    { id: 'fasci', any: 1919, titol: 'Mussolini funda els Fasci di Combattimento a Milà' },
-    { id: 'fabriques', any: 1920, titol: 'Bienni roig: els obrers ocupen les fàbriques del nord' },
-    { id: 'partit', any: 1921, titol: 'Els Fasci es converteixen en el Partit Nacional Feixista' },
-    { id: 'marxa', any: 1922, titol: 'Marxa sobre Roma: el rei nomena Mussolini cap del govern' },
+// Nivell 1: fets de la història d'Itàlia. Els anys abans de Crist van en negatiu
+const FETS_HISTORIA = [
+    { id: 'roma', any: -753, titol: 'Segons la llegenda, els germans Ròmul i Rem funden la ciutat de Roma' },
+    { id: 'pompeia', any: 79, titol: 'El volcà Vesuvi entra en erupció i la cendra cobreix la ciutat de Pompeia' },
+    { id: 'gioconda', any: 1503, titol: 'Leonardo da Vinci comença a pintar la Gioconda' },
+    { id: 'galileu', any: 1610, titol: 'Galileu Galilei descobreix les llunes de Júpiter amb el seu telescopi' },
+    { id: 'unificacio', any: 1861, titol: 'Neix el Regne d\'Itàlia: tots els territoris s\'uneixen en un sol país' },
 ];
 
-// Nivell 2
+// L'ordre correcte surt dels anys, no de l'ordre en què s'escriuen els fets a la llista
+const ORDRE_HISTORIA = [...FETS_HISTORIA].sort((a, b) => a.any - b.any);
+
+/**
+ * Any per mostrar: aC abans de Crist, dC fins a l'any 1000 i la xifra sola a partir d'aquí
+ * @param {number} any
+ */
+function formatarAny(any) {
+    if (any < 0) {
+        return `${-any} aC`;
+    }
+    return any < 1000 ? `${any} dC` : String(any);
+}
+
+// Nivell 2: a les fitxes només hi surt el nom de l'aliment
 const CARPETES = [
-    { id: 'control', nom: 'Control polític', descripcio: 'Com elimina l\'oposició' },
-    { id: 'propaganda', nom: 'Propaganda', descripcio: 'Com convenç la població' },
-    { id: 'societat', nom: 'Societat i economia', descripcio: 'Com organitza la vida diària' },
+    { id: 'seca', nom: 'Pasta seca', descripcio: 'Farina i aigua, assecada per guardar-la molt temps' },
+    { id: 'farcida', nom: 'Pasta farcida', descripcio: 'Amaga carn, formatge o verdura a dins' },
+    { id: 'altres', nom: 'Altres aliments', descripcio: 'Productes típics d\'Itàlia que no són pasta' },
 ];
 
-const MESURES = [
-    { id: 'lleis', carpeta: 'control', etiqueta: '1926', titol: 'Lleis feixistíssimes: el PNF passa a ser el partit únic' },
-    { id: 'tribunal', carpeta: 'control', etiqueta: '1926', titol: 'Un tribunal especial jutja i empresona els opositors' },
-    { id: 'ovra', carpeta: 'control', etiqueta: '1927', titol: 'L\'OVRA, la policia política secreta, vigila la població' },
-    { id: 'duce', carpeta: 'propaganda', etiqueta: 'ANYS 30', titol: 'Culte al Duce: «Mussolini sempre té raó»' },
-    { id: 'luce', carpeta: 'propaganda', etiqueta: '1926', titol: 'Els noticiaris del règim són obligatoris a tots els cinemes' },
-    { id: 'gra', carpeta: 'societat', etiqueta: '1925', titol: 'Batalla del gra: tot el blat s\'ha de produir a Itàlia' },
-    { id: 'balilla', carpeta: 'societat', etiqueta: '1926', titol: 'L\'Opera Balilla enquadra els nens i els joves' },
-    { id: 'latera', carpeta: 'societat', etiqueta: '1929', titol: 'Pactes del Laterà: acord amb l\'Església catòlica' },
+const ALIMENTS = [
+    { id: 'espaguetis', carpeta: 'seca', nom: 'Espaguetis' },
+    { id: 'penne', carpeta: 'seca', nom: 'Penne' },
+    { id: 'fusilli', carpeta: 'seca', nom: 'Fusilli' },
+    { id: 'raviolis', carpeta: 'farcida', nom: 'Raviolis' },
+    { id: 'tortellini', carpeta: 'farcida', nom: 'Tortel·linis' },
+    { id: 'prosciutto', carpeta: 'altres', nom: 'Prosciutto' },
+    { id: 'mozzarella', carpeta: 'altres', nom: 'Mozzarella' },
+    { id: 'parmesa', carpeta: 'altres', nom: 'Parmesà' },
 ];
 
-// Nivell 3: el número de cada parella és l'ordre en què van passar
+// Nivell 3: cada llegenda del futbol italià amb el seu equip. En unir-los, tots dos mostren el número de la parella
 const PARELLES = [
-    { id: 'etiopia', any: 1935, causa: 'Itàlia envaeix Etiòpia', consequencia: 'La Societat de Nacions la sanciona i Mussolini s\'acosta a Hitler' },
-    { id: 'acer', any: 1939, causa: 'Mussolini signa el Pacte d\'Acer amb Hitler', consequencia: 'El 1940 Itàlia entra a la guerra al costat d\'Alemanya' },
-    { id: 'sicilia', any: 1943, causa: 'Els aliats desembarquen a Sicília', consequencia: 'El Gran Consell feixista destitueix Mussolini' },
-    { id: 'rescat', any: 1943, causa: 'Paracaigudistes alemanys alliberen Mussolini', consequencia: 'Mussolini crea la República de Salò al nord d\'Itàlia' },
-    { id: 'final', any: 1945, causa: 'Els aliats i els partisans alliberen el nord', consequencia: 'Mussolini és capturat mentre fugia i és executat' },
+    { id: 'juventus', jugador: 'Alessandro Del Piero', equip: 'Juventus' },
+    { id: 'inter', jugador: 'Javier Zanetti', equip: 'Inter de Milà' },
+    { id: 'milan', jugador: 'Paolo Maldini', equip: 'Milan' },
+    { id: 'napols', jugador: 'Diego Armando Maradona', equip: 'Nàpols' },
+    { id: 'roma', jugador: 'Francesco Totti', equip: 'Roma' },
 ];
 
 /* ---------- Nivells ---------- */
 
 const NIVELLS = [
     {
-        titol: 'La marxa sobre Roma',
+        titol: 'Viatge en el temps',
         instruccio: 'Ordena els fets del primer a l\'últim: arrossega cada fet a la seva posició (o fes clic al fet i després a la casella) i prem «Comprova».',
-        nuria: '1918: Itàlia ha guanyat la guerra, però el país està arruïnat i dividit. Com hi arriba Mussolini, al poder?',
+        nuria: 'Itàlia té gairebé tres mil anys d\'història. Ordena aquests moments del més antic al més recent!',
         pistes: [
-            'Tot comença quan s\'acaba la Primera Guerra Mundial.',
-            'Mussolini va fundar els Fasci abans que els obrers ocupessin les fàbriques.',
-            'La Marxa sobre Roma és l\'últim pas: després, Mussolini ja governa.',
+            'Tot comença amb una llegenda: dos germans que, de petits, va cuidar una lloba.',
+            'Quan el Vesuvi va entrar en erupció, Roma ja era un gran imperi.',
+            'Leonardo va néixer més de cent anys abans que Galileu, i Itàlia no va ser un sol país fins al segle XIX.',
         ],
-        reptes: FETS_ASCENS.length,
+        reptes: FETS_HISTORIA.length,
 
         preparar(zona) {
             const arrel = clonar('plantilla-ordre');
@@ -181,7 +195,7 @@ const NIVELLS = [
                 casella.classList.remove('casella--incorrecta');
             });
 
-            FETS_ASCENS.forEach(({ id }, posicio) => {
+            ORDRE_HISTORIA.forEach(({ id }, posicio) => {
                 const punt = clonar('plantilla-posicio');
                 const casella = punt.querySelector('.casella');
                 punt.querySelector('.linia-temps-any').textContent = ORDINALS[posicio];
@@ -191,7 +205,7 @@ const NIVELLS = [
                 linia.appendChild(punt);
             });
 
-            barrejar(FETS_ASCENS).forEach(({ id, titol }) => {
+            barrejar(FETS_HISTORIA).forEach(({ id, titol }) => {
                 const fitxa = omplir(clonar('plantilla-fitxa'), { '.fitxa-etiqueta': 'FET', '.fitxa-titol': titol });
                 fitxa.id = `fet-${id}`;
                 fitxa.dataset.id = id;
@@ -215,9 +229,9 @@ const NIVELLS = [
 
                 if (correcte) {
                     // El fet ben col·locat mostra el seu any a la fitxa i a la línia
-                    const { any } = FETS_ASCENS.find(({ id }) => id === fitxa.dataset.id);
-                    fitxa.querySelector('.fitxa-etiqueta').textContent = any;
-                    casella.previousElementSibling.textContent = any;
+                    const { any } = FETS_HISTORIA.find(({ id }) => id === fitxa.dataset.id);
+                    fitxa.querySelector('.fitxa-etiqueta').textContent = formatarAny(any);
+                    casella.previousElementSibling.textContent = formatarAny(any);
                     this.tauler.fixar(fitxa);
                 } else {
                     this.tauler.tornarASafata(fitxa);
@@ -226,10 +240,10 @@ const NIVELLS = [
             });
 
             const encerts = resultats.filter(Boolean).length;
-            const totsResolts = zona.querySelectorAll('.casella--correcta').length === FETS_ASCENS.length;
+            const totsResolts = zona.querySelectorAll('.casella--correcta').length === FETS_HISTORIA.length;
 
             if (totsResolts) {
-                motor.diuNuria('Amb la Marxa sobre Roma, Mussolini arriba al poder sense guanyar cap elecció.');
+                motor.diuNuria('Molt bé! De la fundació de Roma a la Itàlia unida van passar més de 2.600 anys.');
             }
             for (let i = 0; i < encerts; i++) {
                 motor.encert();
@@ -243,42 +257,42 @@ const NIVELLS = [
     },
 
     {
-        titol: 'El règim de Mussolini',
-        instruccio: 'Arxiva cada mesura a la seva carpeta: arrossega-la (o fes clic a la mesura i després a la carpeta).',
-        nuria: 'Mussolini ja governa, però encara hi ha oposició. Com construeix el seu règim? Arxiva cada mesura on toca.',
+        titol: 'El rebost italià',
+        instruccio: 'Posa cada aliment a la seva caixa: arrossega\'l (o fes clic a l\'aliment i després a la caixa).',
+        nuria: 'Al rebost hi ha de tot barrejat! Classifica cada aliment: pasta seca, pasta farcida o altres aliments.',
         pistes: [
-            'El control polític elimina l\'oposició: partits, policia i tribunals.',
-            'La propaganda vol convèncer: el cinema, les consignes i el culte al líder.',
-            'El Laterà va ser un acord amb el Papa, i la Balilla organitzava els joves fora de l\'escola.',
+            'La pasta seca no porta res a dins: són fils, tubs o espirals.',
+            'Si la pasta amaga carn, formatge o verdura a dins, és pasta farcida.',
+            'El pernil i els formatges no són pasta: van a «Altres aliments».',
         ],
-        reptes: MESURES.length,
+        reptes: ALIMENTS.length,
 
         preparar(zona, motor) {
             const arrel = clonar('plantilla-classificacio');
             const carpetes = arrel.querySelector('.carpetes');
-            let arxivades = 0;
+            let classificats = 0;
 
             const tauler = new Tauler(arrel, (fitxa, carpeta) => {
-                const mesura = MESURES.find(({ id }) => id === fitxa.dataset.id);
+                const aliment = ALIMENTS.find(({ id }) => id === fitxa.dataset.id);
 
-                if (mesura.carpeta !== carpeta.dataset.carpeta) {
+                if (aliment.carpeta !== carpeta.dataset.carpeta) {
                     tauler.tornarASafata(fitxa);
-                    fallar(motor, carpeta, 'carpeta--error', `Aquesta mesura no va a «${carpeta.dataset.nom}». Torna-ho a provar.`);
+                    fallar(motor, carpeta, 'carpeta--error', `Aquest aliment no va a «${carpeta.dataset.nom}». Torna-ho a provar.`);
                     return;
                 }
 
-                // Encert: la fitxa es converteix en una tira dins de la carpeta
+                // Encert: la fitxa es converteix en una tira dins de la caixa
                 const tira = clonar('plantilla-tira');
-                tira.textContent = mesura.titol;
-                tira.title = mesura.titol;
+                tira.textContent = aliment.nom;
+                tira.title = aliment.nom;
                 carpeta.querySelector('.carpeta-contingut').appendChild(tira);
                 fitxa.remove();
-                arxivades++;
+                classificats++;
 
                 motor.encert();
                 motor.diuNuria(`Correcte: ${carpeta.dataset.nom}.`);
-                if (arxivades === MESURES.length) {
-                    motor.diuNuria('Control, propaganda i organització de la vida diària: així es construeix un règim totalitari.');
+                if (classificats === ALIMENTS.length) {
+                    motor.diuNuria('Rebost endreçat! Ja saps distingir la pasta seca, la pasta farcida i altres tresors de la cuina italiana.');
                 }
                 motor.repteSuperat();
             });
@@ -287,14 +301,14 @@ const NIVELLS = [
                 const carpeta = omplir(clonar('plantilla-carpeta'), { '.carpeta-nom': nom, '.carpeta-descripcio': descripcio });
                 carpeta.dataset.carpeta = id;
                 carpeta.dataset.nom = nom;
-                carpeta.setAttribute('aria-label', `Carpeta ${nom}`);
+                carpeta.setAttribute('aria-label', `Caixa ${nom}`);
                 tauler.afegirCasella(carpeta);
                 carpetes.appendChild(carpeta);
             });
 
-            barrejar(MESURES).forEach(({ id, etiqueta, titol }) => {
-                const fitxa = omplir(clonar('plantilla-fitxa'), { '.fitxa-etiqueta': etiqueta, '.fitxa-titol': titol });
-                fitxa.id = `mesura-${id}`;
+            barrejar(ALIMENTS).forEach(({ id, nom }) => {
+                const fitxa = omplir(clonar('plantilla-fitxa'), { '.fitxa-etiqueta': 'ALIMENT', '.fitxa-titol': nom });
+                fitxa.id = `aliment-${id}`;
                 fitxa.dataset.id = id;
                 tauler.afegirFitxa(fitxa);
             });
@@ -304,11 +318,11 @@ const NIVELLS = [
     },
 
     {
-        titol: 'La guerra i la caiguda',
-        instruccio: 'Uneix cada causa amb la seva conseqüència: fes clic a la causa i després a la conseqüència (o arrossega-la a sobre).',
-        nuria: 'L\'aliança amb Hitler porta Itàlia a la guerra. Uneix cada causa amb la seva conseqüència abans que s\'acabi el temps.',
+        titol: 'Llegendes del futbol',
+        instruccio: 'Uneix cada jugador amb el seu equip: fes clic al jugador i després a l\'equip (o arrossega\'l a sobre).',
+        nuria: 'Itàlia és terra de grans futbolistes! Uneix cada llegenda amb el seu equip abans que s\'acabi el temps.',
         pistes: [
-            'Primer ve l\'expansió a l\'Àfrica, després l\'aliança amb Hitler i, el 1943, tot s\'enfonsa.',
+            'Maradona va fer guanyar la primera lliga de la història al Nàpols, i Totti era el capità de l\'equip de la seva ciutat.',
         ],
         reptes: PARELLES.length,
 
@@ -331,7 +345,7 @@ const NIVELLS = [
                     return;
                 }
                 if (causa.dataset.id !== consequencia.dataset.id) {
-                    fallar(motor, consequencia, 'parella--error', 'Aquesta no n\'és la conseqüència. Pensa què va passar just després.');
+                    fallar(motor, consequencia, 'parella--error', 'Aquest no és el seu equip. Torna-ho a provar.');
                     return;
                 }
 
@@ -346,29 +360,29 @@ const NIVELLS = [
                 unides++;
 
                 motor.encert();
-                motor.diuNuria(`Correcte! ${consequencia.querySelector('.parella-text').textContent}.`);
+                motor.diuNuria(`Correcte! ${causa.querySelector('.parella-text').textContent} – ${consequencia.querySelector('.parella-text').textContent}.`);
                 if (unides === PARELLES.length) {
-                    motor.diuNuria('La Marxa sobre Roma va inspirar Hitler: el 1923 va intentar el seu propi cop a Munic. Obrim l\'expedient d\'Alemanya.');
+                    motor.diuNuria('Golàs! Ja coneixes cinc llegendes del futbol italià. La pròxima parada és Alemanya.');
                 }
                 motor.repteSuperat();
             };
 
-            barrejar(PARELLES).forEach(({ id, any, causa }) => {
-                const boto = omplir(clonar('plantilla-parella'), { '.fitxa-etiqueta': any, '.parella-text': causa });
+            barrejar(PARELLES).forEach(({ id, jugador }) => {
+                const boto = omplir(clonar('plantilla-parella'), { '.fitxa-etiqueta': 'JUGADOR', '.parella-text': jugador });
                 boto.id = `causa-${id}`;
                 boto.dataset.id = id;
                 ferArrossegable(boto);
                 causes.appendChild(boto);
             });
 
-            barrejar(PARELLES).forEach(({ id, consequencia }) => {
-                const boto = omplir(clonar('plantilla-parella'), { '.fitxa-etiqueta': 'CONSEQÜÈNCIA', '.parella-text': consequencia });
+            barrejar(PARELLES).forEach(({ id, equip }) => {
+                const boto = omplir(clonar('plantilla-parella'), { '.fitxa-etiqueta': 'EQUIP', '.parella-text': equip });
                 boto.dataset.id = id;
                 ferCasella(boto, (causa) => unir(causa, boto));
                 consequencies.appendChild(boto);
             });
 
-            // Delegació: un sol listener per a totes les causes i conseqüències
+            // Delegació: un sol listener per a tots els jugadors i equips
             arrel.addEventListener('click', (e) => {
                 const parella = e.target.closest('.parella');
                 if (!parella || parella.disabled) {
@@ -379,7 +393,7 @@ const NIVELLS = [
                 } else if (seleccionada) {
                     unir(seleccionada, parella);
                 } else {
-                    motor.diuNuria('Primer tria una causa de la columna de l\'esquerra.');
+                    motor.diuNuria('Primer tria un jugador de la columna de l\'esquerra.');
                 }
             });
 

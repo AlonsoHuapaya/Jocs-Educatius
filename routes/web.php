@@ -7,6 +7,7 @@ use App\Http\Controllers\Admin\UsuariAdminController;
 use App\Http\Controllers\IniciController;
 use App\Http\Controllers\JocController;
 use App\Http\Controllers\LoginController;
+use App\Http\Controllers\MetriquesController;
 use App\Http\Controllers\PartidaController;
 use App\Http\Controllers\RegistreController;
 use Illuminate\Support\Facades\Route;
@@ -25,6 +26,10 @@ Route::middleware('auth')->group(function () {
 
     // El joc hi envia cada partida acabada: nivell guanyat o perdut (de moment, només el d'Espanya)
     Route::post('/partides', [PartidaController::class, 'store'])->name('partides.store');
+
+    // Vista de mètriques: Laravel dona les dades en JSON i Python (Pyodide) fa l'anàlisi al navegador
+    Route::get('/metriques', [MetriquesController::class, 'index'])->name('metriques');
+    Route::get('/metriques/dades', [MetriquesController::class, 'dades'])->name('metriques.dades');
 });
 
 // Panell d'administració: administradors i superadministradors

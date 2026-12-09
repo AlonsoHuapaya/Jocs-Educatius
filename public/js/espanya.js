@@ -1,5 +1,5 @@
-/* Arxiu Històric · Espanya (1931 – 1975)
-   N1 situar fets al mapa · N2 triar targetes · N3 formulari amb l'any.
+/* Jocs per aprendre · Espanya
+   N1 situar plats típics al mapa · N2 triar l'esport de cada victòria · N3 formulari amb l'any.
    L'HTML és a les <template> de jocs/espanya.blade.php i l'aspecte a joc.css. */
 
 /* ---------- Utilitats ---------- */
@@ -67,7 +67,7 @@ class TaulerFitxes {
         const forat = fitxa.closest('[data-forat]');
         this.safata.appendChild(fitxa);
         if (forat) {
-            forat.textContent = 'Deixa-hi un fet';
+            forat.textContent = 'Deixa-hi un plat';
         }
         this.#seleccionar(null);
     }
@@ -116,44 +116,62 @@ class TaulerFitxes {
 /* ---------- Dades ---------- */
 
 // costat: on va la informació respecte del punt (per defecte, a sota)
-const FETS_REPUBLICA = [
-    { id: 'madrid', ciutat: 'MADRID', any: 1931, titol: 'Es proclama la Segona República', costat: 'dreta' },
-    { id: 'barcelona', ciutat: 'BARCELONA', any: 1931, titol: 'Macià proclama la República Catalana', costat: 'amunt' },
-    { id: 'sevilla', ciutat: 'SEVILLA', any: 1932, titol: 'Cop d\'estat del general Sanjurjo', costat: 'amunt' },
-    { id: 'oviedo', ciutat: 'OVIEDO', any: 1934, titol: 'Revolució dels miners d\'Astúries' },
+const PLATS_CIUTATS = [
+    { id: 'madrid', ciutat: 'MADRID', titol: 'Entrepà de calamars arrebossats', costat: 'dreta' },
+    { id: 'barcelona', ciutat: 'BARCELONA', titol: 'Pa amb tomàquet, oli i sal', costat: 'amunt' },
+    { id: 'sevilla', ciutat: 'SEVILLA', titol: 'Ous a la flamenca, amb tomàquet, pernil i pèsols', costat: 'amunt' },
+    { id: 'oviedo', ciutat: 'OVIEDO', titol: 'Cachopo: vedella arrebossada farcida de pernil i formatge' },
 ];
 
-const CONCEPTES_GUERRA = [
-    { nom: 'Brigades Internacionals', any: 1936, il: 'il-brigades', definicio: 'Voluntaris de més de cinquanta països que van venir a lluitar al costat de la República.' },
-    { nom: 'Bombardeig de Guernica', any: 1937, il: 'il-guernica', definicio: 'Atac aeri de la Legió Còndor alemanya que va arrasar una vila basca. Picasso el va convertir en un quadre.' },
-    { nom: 'Batalla de l\'Ebre', any: 1938, il: 'il-ebre', definicio: 'La batalla més llarga i sagnant de la guerra. La derrota va deixar la República gairebé sense exèrcit.' },
-    { nom: 'Comitè de No-Intervenció', any: 1936, il: 'il-no-intervencio', definicio: 'Acord de les potències europees per no ajudar cap bàndol. Alemanya i Itàlia no el van complir.' },
+// Nivell 2: es descriu una gran victòria de la selecció i s'ha de triar de quin esport és
+const VICTORIES = [
+    {
+        nom: 'Futbol', il: 'il-futbol',
+        definicio: 'Mundial de Sud-àfrica 2010: Espanya guanya la final contra Holanda.',
+        resposta: 'El 2010 Espanya va guanyar el seu primer Mundial de futbol.',
+    },
+    {
+        nom: 'Bàsquet', il: 'il-basquet',
+        definicio: 'Mundial del Japó 2006: Espanya guanya la final contra Grècia.',
+        resposta: 'El 2006 Espanya va guanyar el seu primer Mundial de bàsquet.',
+    },
+    {
+        nom: 'Waterpolo', il: 'il-waterpolo',
+        definicio: 'Jocs Olímpics d\'Atlanta 1996: Espanya guanya la medalla d\'or contra Croàcia.',
+        resposta: 'El 1996 Espanya va guanyar l\'or olímpic de waterpolo.',
+    },
+    {
+        nom: 'Handbol', il: 'il-handbol',
+        definicio: 'Mundial d\'Espanya 2013, a Barcelona: Espanya guanya la final contra Dinamarca.',
+        resposta: 'El 2013 Espanya va guanyar el Mundial d\'handbol jugant a casa.',
+    },
 ];
 
-const FETS_FRANQUISME = [
-    { any: 1939, text: 'Acaba la Guerra Civil i comença la dictadura del general Franco.' },
-    { any: 1953, text: 'Espanya signa els Pactes de Madrid amb els Estats Units.' },
-    { any: 1955, text: 'Espanya és admesa a l\'Organització de les Nacions Unides (ONU).' },
-    { any: 1959, text: 'El Pla d\'Estabilització obre l\'economia i comença el «desarrollisme».' },
-    { any: 1975, text: 'Mor Franco i Joan Carles I és proclamat rei.' },
+// Nivell 3: moments de la història i la ciència d'Espanya. Alguns textos donen una pista de l'any
+const FETS_HISTORIA = [
+    { any: 1492, text: 'Cristòfor Colom arriba a Amèrica amb tres caravel·les: la Pinta, la Niña i la Santa Maria.' },
+    { any: 1906, text: 'Santiago Ramón y Cajal, l\'investigador del cervell, guanya el Premi Nobel de Medicina. Va ser l\'any 6 del segle XX.' },
+    { any: 1958, text: 'Enric Bernat crea el Chupa Chups, el caramel amb pal que es va fer famós a tot el món. Va ser l\'any 58 del segle XX.' },
+    { any: 1978, text: 'S\'aprova la Constitució espanyola, que encara avui és la llei més important del país.' },
+    { any: 1992, text: 'Barcelona organitza els Jocs Olímpics, amb el gos Cobi com a mascota.' },
 ];
 
 const FORMAT_ANY = /^\d{4}$/; // exactament quatre xifres
-const [INICI, FI] = [1939, 1975];
+const [INICI, FI] = [1400, 2000]; // tots els fets del nivell 3 són dins d'aquest rang
 
 /* ---------- Nivells ---------- */
 
 const NIVELLS = [
     {
-        titol: 'La Segona República',
-        instruccio: 'Situa cada fet a la seva ciutat: arrossega\'l, o fes clic al fet i després a la ciutat. Quan acabis, prem «Comprova».',
-        nuria: 'Abril de 1931: el rei Alfons XIII marxa i neix la República. Però no tot passa a Madrid…',
+        titol: 'Ruta gastronòmica',
+        instruccio: 'Situa cada plat a la seva ciutat: arrossega\'l, o fes clic al plat i després a la ciutat. Quan acabis, prem «Comprova».',
+        nuria: 'Arribem a Espanya! Cada ciutat té el seu plat típic. Saps on es menja cadascun?',
         pistes: [
-            'El govern provisional va proclamar la República a la Puerta del Sol.',
-            'Francesc Macià era el líder d\'Esquerra Republicana de Catalunya.',
-            'La revolució de 1934 la van protagonitzar els miners del nord.',
+            'A Catalunya, el pa amb tomàquet acompanya gairebé tots els àpats.',
+            'El cachopo és un plat d\'Astúries, al nord, i Oviedo n\'és la capital.',
+            'A la Plaza Mayor de Madrid hi ha bars que fan entrepans de calamars des de fa molts anys.',
         ],
-        reptes: FETS_REPUBLICA.length,
+        reptes: PLATS_CIUTATS.length,
 
         preparar(zona) {
             // Tauler nou a cada partida: així el listener delegat no es duplica en reiniciar
@@ -161,7 +179,7 @@ const NIVELLS = [
             zona.appendChild(arrel);
             this.tauler = new TaulerFitxes(arrel);
 
-            FETS_REPUBLICA.forEach(({ id, ciutat, costat }) => {
+            PLATS_CIUTATS.forEach(({ id, ciutat, costat }) => {
                 const agulla = omplir(clonar('plantilla-agulla'), { '.agulla-nom': ciutat });
                 Object.assign(agulla.dataset, { resposta: id, nom: ciutat });
                 agulla.classList.add(`agulla--${id}`, ...(costat ? [`agulla--${costat}`] : []));
@@ -169,8 +187,8 @@ const NIVELLS = [
                 this.tauler.afegirLloc(agulla);
             });
 
-            barrejar(FETS_REPUBLICA).forEach(({ id, any, titol }) => {
-                const fitxa = omplir(clonar('plantilla-fitxa'), { '.fitxa-etiqueta': `${any} · FET`, '.fitxa-titol': titol });
+            barrejar(PLATS_CIUTATS).forEach(({ id, titol }) => {
+                const fitxa = omplir(clonar('plantilla-fitxa'), { '.fitxa-etiqueta': 'PLAT', '.fitxa-titol': titol });
                 fitxa.id = `fet-${id}`;
                 fitxa.dataset.id = id;
                 this.tauler.afegirFitxa(fitxa);
@@ -180,7 +198,7 @@ const NIVELLS = [
         comprovar(zona, motor) {
             const resultats = this.tauler.comprovar();
             if (!resultats) {
-                motor.diuNuria('Primer situa un fet a cada ciutat del mapa.');
+                motor.diuNuria('Primer situa un plat a cada ciutat del mapa.');
                 return;
             }
             const encerts = resultats.filter(({ correcte }) => correcte);
@@ -196,30 +214,30 @@ const NIVELLS = [
     },
 
     {
-        titol: 'La Guerra Civil',
-        instruccio: 'Llegeix el document de l\'arxiu i tria la targeta del concepte que descriu.',
-        nuria: 'Juliol de 1936: un cop d\'estat militar contra la República comença la guerra.',
+        titol: 'Campions!',
+        instruccio: 'Llegeix quina victòria va aconseguir Espanya i tria de quin esport és.',
+        nuria: 'Espanya ha guanyat títols en molts esports. Endevines a quin esport pertany cada victòria?',
         pistes: [
-            'Les Brigades estaven formades per voluntaris estrangers.',
-            'Guernica és un poble del País Basc.',
-            'L\'Ebre és un riu: la batalla va durar gairebé quatre mesos.',
+            'Al futbol es marquen pocs gols: la final del 2010 va acabar 1 a 0.',
+            'Al bàsquet es fan molts punts: la final del 2006 va acabar 70 a 47.',
+            'L\'únic d\'aquests títols que és una medalla olímpica és el del waterpolo.',
         ],
-        reptes: CONCEPTES_GUERRA.length,
+        reptes: VICTORIES.length,
 
         preparar(zona, motor) {
-            const preguntes = barrejar(CONCEPTES_GUERRA);
+            const preguntes = barrejar(VICTORIES);
             let actual = 0;
 
             const documentArxiu = clonar('plantilla-document');
             const mostrarDocument = () => omplir(documentArxiu, {
-                '.targeta-definicio-etiqueta': `DOCUMENT ${actual + 1} DE ${preguntes.length} · QUÈ ÉS?`,
+                '.targeta-definicio-etiqueta': `VICTÒRIA ${actual + 1} DE ${preguntes.length} · DE QUIN ESPORT ÉS?`,
                 '.targeta-definicio-text': preguntes[actual].definicio,
             });
 
             const targetes = document.createElement('div');
             targetes.className = 'targetes';
-            targetes.append(...barrejar(CONCEPTES_GUERRA).map(({ nom, any, il }) => {
-                const targeta = omplir(clonar('plantilla-targeta'), { '.fitxa-etiqueta': any, '.fitxa-titol': nom });
+            targetes.append(...barrejar(VICTORIES).map(({ nom, il }) => {
+                const targeta = omplir(clonar('plantilla-targeta'), { '.fitxa-etiqueta': 'ESPORT', '.fitxa-titol': nom });
                 targeta.dataset.nom = nom;
                 targeta.querySelector('.targeta-imatge').appendChild(clonar(il));
                 return targeta;
@@ -235,14 +253,14 @@ const NIVELLS = [
                     targeta.classList.remove('targeta--error');
                     void targeta.offsetWidth; // reinicia l'animació
                     targeta.classList.add('targeta--error');
-                    fallar(motor, 'No és aquest concepte. Torna a llegir el document.');
+                    fallar(motor, 'No és aquest esport. Torna a llegir la victòria.');
                     return;
                 }
                 targeta.disabled = true;
                 targeta.classList.add('targeta--correcta');
-                actual++;
+                const { resposta } = preguntes[actual++];
                 motor.encert();
-                motor.diuNuria(`Correcte! ${targeta.dataset.nom}.`);
+                motor.diuNuria(`Correcte! ${resposta}`);
                 motor.repteSuperat();
                 if (actual < preguntes.length) {
                     mostrarDocument();
@@ -255,14 +273,14 @@ const NIVELLS = [
     },
 
     {
-        titol: 'El franquisme',
-        instruccio: 'Escriu l\'any de cada fet i arxiva l\'expedient abans que s\'acabi el temps.',
-        nuria: 'L\'arxiu del règim està desordenat. Posa l\'any a cada expedient: et diré si és abans o després.',
-        pistes: ['Els Pactes amb els Estats Units i l\'entrada a l\'ONU van ser a mitjans dels anys cinquanta, amb dos anys de diferència.'],
-        reptes: FETS_FRANQUISME.length,
+        titol: 'Moments de la història',
+        instruccio: 'Escriu l\'any de cada fet abans que s\'acabi el temps.',
+        nuria: 'Cada fitxa explica un moment de la història d\'Espanya. Escriu-ne l\'any: si t\'equivoques, et diré si és abans o després.',
+        pistes: ['La Constitució es va aprovar el 1978, catorze anys abans dels Jocs Olímpics de Barcelona.'],
+        reptes: FETS_HISTORIA.length,
 
         preparar(zona, motor) {
-            const fets = barrejar(FETS_FRANQUISME);
+            const fets = barrejar(FETS_HISTORIA);
             let actual = 0;
 
             const resultats = document.createElement('ol');
@@ -306,7 +324,7 @@ const NIVELLS = [
                     return avisar('Escriu l\'any amb quatre xifres, per exemple 1960.');
                 }
                 if (any < INICI || any > FI) {
-                    return avisar(`El franquisme va de ${INICI} a ${FI}.`);
+                    return avisar(`Tots els fets d'aquest nivell són entre ${INICI} i ${FI}.`);
                 }
                 if (any !== fet.any) {
                     avisar(any < fet.any ? 'Massa aviat: va passar més tard.' : 'Massa tard: va passar abans.');
@@ -317,7 +335,7 @@ const NIVELLS = [
                 camp.disabled = boto.disabled = true;
                 resultats.children[actual++].className = 'punt--correcte';
                 motor.encert();
-                motor.diuNuria(`Correcte: ${fet.any}. Expedient arxivat.`);
+                motor.diuNuria(`Correcte: ${fet.any}!`);
                 motor.repteSuperat();
                 if (actual < fets.length) {
                     setTimeout(mostrarFet, 900);

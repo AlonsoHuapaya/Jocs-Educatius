@@ -1,5 +1,5 @@
 /* =========================================================
-   Arxiu Històric · Carcassa comuna dels jocs
+   Jocs per aprendre · Carcassa comuna dels jocs
    (plantillas/joc.blade.php)
 
    Fa servir les variables de styles.css (--fons, --text, --or…)
@@ -72,8 +72,8 @@
     --primari-text: #ffffff;
     --font-joc: 'Jost', sans-serif;
     --bandera-1: #000000;
-    --bandera-2: #ffffff;
-    --bandera-3: #dd0000;
+    --bandera-2: #dd0000;
+    --bandera-3: #ffce00;
 }
 
 /* Etiquetes en majúscules (sobreescriu el .eyebrow de styles.css) */
@@ -525,6 +525,17 @@
     font-family: var(--sans);
     font-size: 12px;
     color: var(--text-suau);
+}
+
+/* Botons de pista i reinici, un sota l'altre i amb tota l'amplada del panell */
+.panell-accions {
+    display: flex;
+    flex-direction: column;
+    gap: 10px;
+}
+
+.panell-accions .btn-joc {
+    width: 100%;
 }
 
 /* Estadístiques */

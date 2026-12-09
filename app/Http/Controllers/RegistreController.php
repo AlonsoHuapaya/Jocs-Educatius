@@ -14,15 +14,19 @@ class RegistreController extends Controller
 
     public function store(Request $request)
     {
+        $dades = $request->validate([
+            'name' => ['required', 'string', 'max:255'],
+            'email' => ['required', 'email', 'max:255', 'unique:USUARI,correu'],
+            'password' => ['required', 'string', 'confirmed'],
+        ]);
 
         $usuari = new Usuari;
-        $usuari->nom = $request->input('name');
-        $usuari->correu = $request->input('email');
-        $usuari->contrasenya = bcrypt($request->input('password'));
+        $usuari->nom = $dades['name'];
+        $usuari->correu = $dades['email'];
+        $usuari->contrasenya = bcrypt($dades['password']);
         $usuari->progresJoc = 1;
         // El rol no es llegeix mai del formulari: tothom que es registra és "usuari".
         $usuari->rol = Usuari::ROL_USUARI;
-        $usuari->rol = 'usuari';
 
         $usuari->save();
 

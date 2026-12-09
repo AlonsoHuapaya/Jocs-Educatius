@@ -1,6 +1,6 @@
 @extends('plantillas.joc')
 
-@section('title', $joc['nom'] . ' | Arxiu Històric')
+@section('title', $joc['nom'] . ' | Jocs per aprendre')
 
 @section('content')
     {{-- La mecànica de cada nivell la crea public/js/alemanya.js --}}
@@ -12,20 +12,20 @@
         la buida a cada nivell. El JS només les clona i les omple.
     --}}
 
-    {{-- Registre d'entrada: formulari abans de començar --}}
+    {{-- Passaport de viatger: formulari abans de començar --}}
     <template id="plantilla-registre">
         <form class="dossier" novalidate>
             <p class="dossier-cap">
-                <span>ARXIU HISTÒRIC · REGISTRE D'ENTRADA</span>
-                <span>EXPEDIENT ALEMANYA</span>
+                <span>PASSAPORT · CONTROL D'ENTRADA</span>
+                <span>PARADA ALEMANYA</span>
             </p>
-            <p class="dossier-text">Abans d'obrir l'expedient, signa el registre de l'arxiu.</p>
+            <p class="dossier-text">Abans d'entrar a Alemanya, escriu el teu nom al passaport.</p>
             <div class="dossier-camp">
-                <label class="dossier-etiqueta" for="agent-nom">NOM D'AGENT</label>
+                <label class="dossier-etiqueta" for="agent-nom">NOM DEL VIATGER</label>
                 <input class="dossier-any dossier-nom" id="agent-nom" name="agent" type="text"
                        maxlength="20" autocomplete="nickname" placeholder="El teu nom"
                        aria-describedby="agent-error">
-                <button class="btn-joc btn-joc--principal" type="submit">ENTRA A L'ARXIU</button>
+                <button class="btn-joc btn-joc--principal" type="submit">ENTRA A ALEMANYA</button>
             </div>
             <p class="dossier-error" id="agent-error" role="alert"></p>
         </form>
@@ -53,7 +53,7 @@
         </div>
     </template>
 
-    {{-- Nivell 2: document de l'arxiu i targetes il·lustrades --}}
+    {{-- Nivell 2: descripció d'un menjar i targetes il·lustrades de ciutats i regions --}}
     <template id="plantilla-document">
         <div class="targeta-definicio">
             <p class="targeta-definicio-etiqueta"></p>
@@ -71,50 +71,54 @@
         </button>
     </template>
 
-    <template id="il-sa">
+    {{-- Il·lustracions de les ciutats i regions (els colors van per classe a joc.css) --}}
+    <template id="il-frankfurt">
         <svg viewBox="0 0 120 90" aria-hidden="true">
-            <path class="il-marro" d="M40 18 L52 12 Q60 20 68 12 L80 18 L98 32 L88 46 L80 40 L80 82 L40 82 L40 40 L32 46 L22 32 Z"/>
-            <path class="il-accent" d="M28 28 L33 24 L41 38 L36 42 Z"/>
-            <path class="il-linia-marro" d="M52 12 L60 26 L68 12"/>
-            <circle class="il-paper" cx="60" cy="40" r="2.5"/>
-            <circle class="il-paper" cx="60" cy="54" r="2.5"/>
-            <circle class="il-paper" cx="60" cy="68" r="2.5"/>
-            <rect class="il-marro-fosc" x="40" y="62" width="40" height="5"/>
+            <rect class="il-paper-fosc" x="16" y="42" width="15" height="38"/>
+            <rect class="il-paper" x="33" y="24" width="17" height="56"/>
+            <path class="il-paper" d="M52 80 V18 L60 9 L68 18 V80 Z"/>
+            <rect class="il-accent" x="59" y="2" width="2" height="8"/>
+            <rect class="il-paper-fosc" x="70" y="32" width="15" height="48"/>
+            <rect class="il-tinta" x="87" y="48" width="16" height="32"/>
+            <path class="il-tinta" d="M37 30 h9 v3 h-9 Z M37 38 h9 v3 h-9 Z M37 46 h9 v3 h-9 Z M37 54 h9 v3 h-9 Z M56 24 h8 v3 h-8 Z M56 32 h8 v3 h-8 Z M56 40 h8 v3 h-8 Z M56 48 h8 v3 h-8 Z"/>
+            <path class="il-aigua" d="M8 80 H112 V87 H8 Z"/>
         </svg>
     </template>
 
-    <template id="il-reichstag">
+    <template id="il-hamburg">
         <svg viewBox="0 0 120 90" aria-hidden="true">
-            <path class="il-accent" d="M60 2 Q51 13 55 21 Q48 17 47 26 Q58 33 70 26 Q72 16 65 15 Q67 8 60 2 Z M30 30 Q26 36 30 40 L36 40 Q38 34 33 33 Z M88 30 Q84 36 88 40 L94 40 Q96 34 91 33 Z"/>
-            <path class="il-paper" d="M46 30 Q60 12 74 30 Z M22 42 L60 30 L98 42 Z"/>
-            <rect class="il-paper" x="22" y="42" width="76" height="5"/>
-            <path class="il-paper-fosc" d="M27 49 h6 v25 h-6 Z M41 49 h6 v25 h-6 Z M55 49 h6 v25 h-6 Z M69 49 h6 v25 h-6 Z M83 49 h6 v25 h-6 Z"/>
-            <rect class="il-paper" x="18" y="74" width="84" height="7"/>
+            <rect class="il-paper-fosc" x="64" y="26" width="8" height="16"/>
+            <rect class="il-accent" x="64" y="30" width="8" height="4"/>
+            <rect class="il-paper" x="44" y="40" width="34" height="16"/>
+            <path class="il-tinta" d="M49 45 h5 v4 h-5 Z M58 45 h5 v4 h-5 Z M67 45 h5 v4 h-5 Z"/>
+            <rect class="il-gris" x="24" y="46" width="18" height="10"/>
+            <rect class="il-paper-fosc" x="80" y="46" width="16" height="10"/>
+            <path class="il-accent" d="M16 56 H104 L94 70 H26 Z"/>
+            <path class="il-aigua" d="M6 72 Q16 66 26 72 T46 72 T66 72 T86 72 T106 72 L114 72 V86 H6 Z"/>
         </svg>
     </template>
 
-    <template id="il-gestapo">
+    <template id="il-baviera">
         <svg viewBox="0 0 120 90" aria-hidden="true">
-            <ellipse class="il-fosc" cx="44" cy="58" rx="32" ry="7"/>
-            <path class="il-gris" d="M23 58 Q24 28 44 28 Q64 28 65 58 Z"/>
-            <path class="il-linia" d="M36 30 Q44 38 52 30"/>
-            <rect class="il-accent" x="24" y="48" width="40" height="6"/>
-            <circle class="il-traç-paper" cx="86" cy="40" r="14" stroke-width="5"/>
-            <circle class="il-accent" cx="86" cy="40" r="4"/>
-            <path class="il-traç-paper" d="M96 50 L108 64" stroke-width="8"/>
+            <path class="il-tinta" d="M4 82 L32 34 L50 58 L74 22 L116 82 Z"/>
+            <path class="il-paper" d="M32 34 L26 44 L32 41 L38 45 Z M74 22 L66 34 L74 31 L81 36 Z"/>
+            <rect class="il-paper" x="46" y="52" width="30" height="30"/>
+            <rect class="il-paper" x="40" y="42" width="9" height="40"/>
+            <path class="il-accent" d="M38 42 L44.5 30 L51 42 Z"/>
+            <rect class="il-paper" x="73" y="38" width="9" height="44"/>
+            <path class="il-accent" d="M71 38 L77.5 26 L84 38 Z"/>
+            <path class="il-tinta" d="M43 50 h3 v5 h-3 Z M76 46 h3 v5 h-3 Z M52 58 h4 v5 h-4 Z M66 58 h4 v5 h-4 Z"/>
+            <path class="il-marro-fosc" d="M56 82 V72 Q61 66 66 72 V82 Z"/>
         </svg>
     </template>
 
-    <template id="il-nuremberg">
+    <template id="il-berlin">
         <svg viewBox="0 0 120 90" aria-hidden="true">
-            <rect class="il-paper" x="24" y="10" width="48" height="66"/>
-            <path class="il-tinta" d="M31 19 h34 v3 h-34 Z M31 27 h34 v3 h-34 Z M31 35 h26 v3 h-26 Z M31 43 h34 v3 h-34 Z"/>
-            <circle class="il-contorn-accent" cx="58" cy="62" r="9" stroke-width="3"/>
-            <path class="il-contorn-accent" d="M53 62 L63 62 M58 57 L58 67" stroke-width="2"/>
-            <g transform="rotate(-35 94 46)">
-                <rect class="il-accent" x="81" y="34" width="27" height="12" rx="2"/>
-                <rect class="il-paper-fosc" x="92" y="46" width="5" height="28"/>
-            </g>
+            <path class="il-accent" d="M50 28 L52 20 L58 14 L64 14 L68 20 L70 28 Z"/>
+            <rect class="il-paper" x="30" y="28" width="60" height="6"/>
+            <rect class="il-paper" x="16" y="34" width="88" height="10"/>
+            <path class="il-paper-fosc" d="M20 44 h7 v32 h-7 Z M35 44 h7 v32 h-7 Z M50 44 h7 v32 h-7 Z M63 44 h7 v32 h-7 Z M78 44 h7 v32 h-7 Z M93 44 h7 v32 h-7 Z"/>
+            <rect class="il-paper" x="12" y="76" width="96" height="6"/>
         </svg>
     </template>
 
@@ -122,7 +126,7 @@
     <template id="plantilla-telegrama">
         <div class="telegrama">
             <span class="telegrama-cap">
-                <span>TELEGRAMA · FRONT</span>
+                <span>TELEGRAMA · HISTÒRIA</span>
                 <span class="telegrama-num"></span>
             </span>
             <span class="telegrama-text"></span>

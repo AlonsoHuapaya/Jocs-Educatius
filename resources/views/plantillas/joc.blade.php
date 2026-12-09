@@ -1,7 +1,7 @@
 @php
-    // Números romans per als expedients i el total de nivells del joc
+    // Número romà de la parada (cada país és una parada del viatge)
     $romans = ['I', 'II', 'III', 'IV', 'V'];
-    $numeroExpedient = $romans[$joc['numero'] - 1] ?? $joc['numero'];
+    $numeroParada = $romans[$joc['numero'] - 1] ?? $joc['numero'];
 @endphp
 <!DOCTYPE html>
 <html lang="ca">
@@ -31,18 +31,18 @@
 
         {{-- ===================== CAPÇALERA ===================== --}}
         <header class="joc-capcalera">
-            <a class="logo" href="{{ route('inici') }}" aria-label="Arxiu Històric: torna al mapa">ARXIU <span>HISTÒRIC</span></a>
+            <a class="logo" href="{{ route('inici') }}" aria-label="Jocs per aprendre: torna al mapa">JOCS <span>PER APRENDRE</span></a>
 
             <div class="joc-expedient">
                 <p class="joc-pais">
                     <span class="bandera" role="img" aria-label="Bandera de {{ $joc['nom'] }}"><i></i><i></i><i></i></span>
                     <span class="joc-pais-nom">{{ $joc['nom'] }}</span>
-                    <span class="joc-pais-num">EXPEDIENT {{ $numeroExpedient }}</span>
+                    <span class="joc-pais-num">PARADA {{ $numeroParada }}</span>
                 </p>
 
                 <span class="separador" aria-hidden="true"></span>
 
-                <ol class="indicador-nivells" aria-label="Nivells de l'expedient">
+                <ol class="indicador-nivells" aria-label="Nivells de la parada">
                     @foreach ($joc['nivells'] as $numero => $nomNivell)
                         @if (! $loop->first)
                             <li class="indicador-linia" aria-hidden="true"></li>
@@ -112,8 +112,6 @@
                 </div>
 
                 <div class="botonera">
-                    <button type="button" id="boto-reinicia" class="btn-joc btn-joc--fantasma">↻ REINICIA</button>
-                    <button type="button" id="boto-pista" class="btn-joc btn-joc--secundari">? DEMANA UNA PISTA</button>
                     <button type="button" id="boto-comprova" class="btn-joc btn-joc--principal">COMPROVA</button>
                 </div>
             </section>
@@ -140,6 +138,12 @@
                     <span class="pistes-valor"><span id="pistes-valor">—</span><small>−50 punts cada una</small></span>
                 </div>
 
+                {{-- Accions de suport: demanar una pista i reiniciar el nivell --}}
+                <div class="panell-accions">
+                    <button type="button" id="boto-pista" class="btn-joc btn-joc--secundari">? DEMANA UNA PISTA</button>
+                    <button type="button" id="boto-reinicia" class="btn-joc btn-joc--fantasma">↻ REINICIA EL NIVELL</button>
+                </div>
+
                 {{-- Bloc de context del nivell (mapa, cronologia, peça del patró…), propi de cada joc --}}
                 @yield('panell')
 
@@ -153,7 +157,7 @@
         </main>
 
         {{-- ===================== MODAL COMÚ ===================== --}}
-        {{-- El motor hi posa el contingut: briefing, pausa, nivell superat, sense intents i expedient resolt --}}
+        {{-- El motor hi posa el contingut: briefing, pausa, nivell superat, sense intents i parada completada --}}
         <div id="modal" class="modal ocult" role="dialog" aria-modal="true" aria-labelledby="modal-titol">
             <div class="modal-caixa">
                 <p id="modal-eyebrow" class="eyebrow eyebrow--joc"></p>
@@ -163,7 +167,7 @@
             </div>
         </div>
 
-        {{-- En acabar el nivell 3, el motor envia aquest formulari per desbloquejar el següent expedient --}}
+        {{-- En acabar el nivell 3, el motor envia aquest formulari per desbloquejar la parada següent --}}
         <form id="form-superat" method="POST" action="{{ route('joc.superat', $codi) }}" hidden>
             @csrf
         </form>
