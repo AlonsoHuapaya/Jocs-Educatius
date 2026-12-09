@@ -30,6 +30,7 @@
 
     <div class="usuari">
         <span>{{ $usuari->nom }}</span>
+        <a href="{{ route('metriques') }}" class="btn-text">Mètriques</a>
         <form method="POST" action="{{ route('logout') }}">
             @csrf
             <button type="submit" class="btn-text">Tanca la sessió</button>

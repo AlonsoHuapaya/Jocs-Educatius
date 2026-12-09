@@ -16,4 +16,8 @@ Route::middleware('auth')->group(function () {
 
     // El joc hi envia cada partida acabada: nivell guanyat o perdut (de moment, només el d'Espanya)
     Route::post('/partides', [App\Http\Controllers\PartidaController::class, 'store'])->name('partides.store');
+
+    // Vista de mètriques: Laravel dona les dades en JSON i Python (Pyodide) fa l'anàlisi al navegador
+    Route::get('/metriques', [App\Http\Controllers\MetriquesController::class, 'index'])->name('metriques');
+    Route::get('/metriques/dades', [App\Http\Controllers\MetriquesController::class, 'dades'])->name('metriques.dades');
 });
