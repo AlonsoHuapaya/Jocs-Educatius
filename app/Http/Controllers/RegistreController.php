@@ -2,13 +2,12 @@
 
 namespace App\Http\Controllers;
 
-use App\Http\Controllers\Controller;
 use App\Models\Usuari;
 use Illuminate\Http\Request;
 
 class RegistreController extends Controller
 {
-    function index()
+    public function index()
     {
         return view('registre');
     }
@@ -21,16 +20,16 @@ class RegistreController extends Controller
             'password' => ['required', 'string', 'confirmed'],
         ]);
 
-        $usuari = new Usuari();
+        $usuari = new Usuari;
         $usuari->nom = $dades['name'];
         $usuari->correu = $dades['email'];
         $usuari->contrasenya = bcrypt($dades['password']);
         $usuari->progresJoc = 1;
-        $usuari->rol = 'usuari';
+        // El rol no es llegeix mai del formulari: tothom que es registra és "usuari".
+        $usuari->rol = Usuari::ROL_USUARI;
 
         $usuari->save();
 
         return redirect()->route('login')->with('success', 'Registro exitoso. Ahora puedes iniciar sesión.');
     }
-
 }

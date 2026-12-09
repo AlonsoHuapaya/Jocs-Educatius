@@ -31,6 +31,12 @@
     <div class="usuari">
         <span>{{ $usuari->nom }}</span>
         <a href="{{ route('metriques') }}" class="btn-text">Mètriques</a>
+        @if ($usuari->esAdministrador())
+            <a href="{{ route('admin.index') }}" class="btn-text">Administració</a>
+        @endif
+        @if ($usuari->esSuperadministrador())
+            <a href="{{ route('superadmin.administradors.index') }}" class="btn-text">Administradors</a>
+        @endif
         <form method="POST" action="{{ route('logout') }}">
             @csrf
             <button type="submit" class="btn-text">Tanca la sessió</button>
